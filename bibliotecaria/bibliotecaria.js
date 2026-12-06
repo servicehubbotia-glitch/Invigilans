@@ -97,11 +97,11 @@
   /* ---------- interfaz ---------- */
   const CSS = `
 .ib-boton{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:10px;background:#4a2770;color:#fff;border:0;border-radius:999px;padding:10px 18px 10px 10px;font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 6px 22px rgba(40,20,60,.28);cursor:pointer}
-.ib-boton img,.ib-boton svg{width:40px;height:40px;border-radius:50%;background:#fff}
+.ib-boton img,.ib-boton svg{width:46px;height:46px;border-radius:50%;background:#fff}
 .ib-panel{position:fixed;right:22px;bottom:22px;z-index:10000;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 44px));display:flex;flex-direction:column;background:#fff;color:#1d1724;border:1px solid #ddd6e4;border-radius:18px;box-shadow:0 12px 40px rgba(40,20,60,.3);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
 .ib-panel[hidden]{display:none}
 .ib-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:3px solid #4a2770}
-.ib-cab img,.ib-cab svg{width:46px;height:46px;border-radius:50%;background:#f7f5f1}
+.ib-cab img,.ib-cab svg{width:58px;height:58px;border-radius:50%;background:#fff;border:1px solid #ddd6e4}
 .ib-cab b{display:block;font:700 19px "Source Serif 4",Georgia,serif}
 .ib-cab span{color:#5b5166;font-size:14px}
 .ib-cerrar{margin-left:auto;background:none;border:0;font-size:26px;line-height:1;color:#5b5166;cursor:pointer;padding:4px 8px}
