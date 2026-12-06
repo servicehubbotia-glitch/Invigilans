@@ -5,7 +5,7 @@
    No guarda ninguna pregunta. */
 (() => {
   "use strict";
-  const SERVIDOR = ""; // URL del servicio Cloud Run, p. ej. "https://invigilans-bibliotecaria-xxxx.europe-west1.run.app"
+  const SERVIDOR = "https://invigilans-bibliotecaria-888782651551.europe-west1.run.app"; // URL del servicio Cloud Run, p. ej. "https://invigilans-bibliotecaria-xxxx.europe-west1.run.app"
   const SECCIONES = [["espana", "España"], ["europa", "Europa"], ["internacional", "Internacional"], ["analisis", "Análisis y propuestas"]];
   const MAX = 6;
 
