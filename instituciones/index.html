@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instituciones — Invigilans</title>
+<meta name="description" content="Quién protege los derechos de las mujeres: Naciones Unidas, Consejo de Europa, Unión Europea y España. Qué hace cada una, qué obliga y cómo acudir a ella.">
+<style>:root{color-scheme:light;--bg:#f7f5f1;--paper:#ffffff;--ink:#1d1724;--soft:#5b5166;--vio:#4a2770;--vioBg:#4a2770;--line:#ddd6e4;--acc:#4a2770}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--vio)}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.wrap{max-width:1720px;margin:0 auto;padding:0 max(2.5vw,16px)}
+.barra{border-bottom:3px solid var(--acc);background:var(--paper)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.marca{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:26px;color:var(--ink);text-decoration:none}
+.marca span{color:var(--vio)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;font-size:16px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:700}
+.menu a:hover{color:var(--vio);text-decoration:underline}
+.top{padding:30px 0 22px}
+.top .migas{font-size:15px;margin-bottom:8px;color:var(--soft)}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{margin:8px 0 0;color:var(--soft);max-width:760px}
+main{padding:8px 0 48px}
+.ficha{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:960px}
+.ficha dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 18px;margin:0}
+.ficha dt{color:var(--soft);font-weight:700}
+.ficha dd{margin:0;overflow-wrap:anywhere}
+.bloque{display:inline-block;border:2px solid var(--vio);color:var(--vio);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.oficial{display:inline-block;margin-top:20px;background:var(--vio);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.resumen{margin-top:22px;max-width:960px}
+.resumen h2{font-size:22px;margin-bottom:6px}
+.aviso{margin-top:22px;padding:14px 16px;border-left:4px solid var(--vio);background:var(--paper);color:var(--soft);font-size:16px;max-width:960px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filtros input,.filtros select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.filtros input{flex:1 1 260px}
+.cuenta{color:var(--soft);margin:4px 0 14px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.lista a{font-weight:700;text-decoration:none}
+.lista .meta{color:var(--soft);font-size:15px}
+.pie{border-top:3px solid var(--acc);padding:18px 0;color:var(--soft);font-size:15px}
+@media(max-width:560px){.ficha dl{grid-template-columns:1fr}.ficha dt{margin-top:6px}}
+
+.portada{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:56px;margin-top:18px;padding-top:26px;border-top:1px solid var(--line)}
+@media(max-width:760px){.portada{grid-template-columns:1fr}}
+.bloque-tit{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 6px}
+.bloque-tit h2{font-size:26px}
+.bloque-tit a{font-size:16px}
+.nov{list-style:none;margin:0;padding:0}
+.nov li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dia{border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center;padding:6px 0;height:max-content}
+.dia b{display:block;font-size:22px;line-height:1.1}
+.dia span{font-size:13px;text-transform:uppercase;color:var(--soft)}
+.nov a.tit{font-weight:700;text-decoration:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nov a.tit:hover{color:var(--vio);text-decoration:underline}
+.nov .meta{color:var(--soft);font-size:15px;margin-top:4px}
+.chip{display:inline-block;border:1px solid var(--vio);color:var(--vio);border-radius:999px;padding:1px 10px;font-size:14px;margin:4px 6px 0 0;text-decoration:none}
+.vacio{color:var(--soft);padding:14px 0}
+.secciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:34px 0 10px}
+.secciones a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.secciones a:hover{border-color:var(--vio)}
+.secciones b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--vio);display:block}
+.secciones span{color:var(--soft);font-size:15px}
+.temas{margin:24px 0}
+.temas h2{font-size:26px;margin-bottom:8px}
+.buscador{display:flex;gap:10px;margin:22px 0 0}
+.buscador input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.buscador{max-width:760px}
+.buscador button{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:var(--vio);color:#fff;cursor:pointer}
+.nov2{list-style:none;margin:0;padding:0}
+.nov2 li{padding:14px 0;border-bottom:1px solid var(--line)}
+.nov2 a.tit{font-weight:700;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nov2 a.tit:hover{color:var(--vio);text-decoration:underline}
+.nov2 .meta{color:var(--soft);font-size:15px;margin-top:3px}
+.heroe{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.heroe-txt{flex:1}
+.heroe-img{width:min(300px,24vw);height:auto;flex:none}
+@media(max-width:760px){.heroe-img{display:none}}
+.lema{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--vio);margin:0 0 2px}
+#res{margin-top:18px}
+.fuente{color:var(--soft);font-size:14px;margin-top:8px}
+.nov a.tit{-webkit-line-clamp:unset}</style>
+<style>
+.intro{max-width:880px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.chips a{border:2px solid var(--vio);border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none;font-size:16px}
+.croquis{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0 26px;max-width:1100px}
+.croquis svg{width:100%;height:auto;display:block;max-width:900px;margin:auto}
+.nota{max-width:1100px;padding:16px 18px;border-left:4px solid var(--vio);background:var(--paper);border-radius:0 12px 12px 0;margin-bottom:30px}
+.vistazo{width:100%;max-width:1100px;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:40px;font-size:16px}
+.vistazo th,.vistazo td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.vistazo thead th{background:#efeaf4}
+.vistazo tbody th{color:var(--soft);width:16%}
+.inst{max-width:1100px;margin:0 0 40px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:22px 24px;scroll-margin-top:16px}
+.inst-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.inst-cab h2{font-size:30px;color:var(--c)}
+.inst-cab span{color:var(--soft);font-weight:700}
+.qas{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}
+.qa h3{font-size:17px;margin:16px 0 4px;display:flex;gap:10px;align-items:baseline;font-family:inherit}
+.qa .n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:14px}
+.qa p{margin:0;padding-left:36px}
+.vbib{margin:20px 0 0}.vbib a{font-weight:700}
+@media(max-width:860px){.qas{grid-template-columns:1fr}.vistazo{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Secciones"><div class="wrap">
+<a class="marca" href="/">Invigil<span>ans</span></a>
+<div class="menu"><a href="/instituciones/">Instituciones</a><a href="/espana/">España</a><a href="/europa/">Europa</a><a href="/internacional/">Internacional</a><a href="/analisis/">Análisis</a><a href="/novedades/">Novedades</a></div>
+</div></nav>
+<header class="top"><div class="wrap">
+<div class="migas"><a href="/">Invigilans</a></div>
+<h1>¿Quién protege los derechos de las mujeres?</h1>
+<p class="intro">Antes de las leyes, conviene saber quién las hace. Cuatro instituciones fijan los derechos de las mujeres que rigen en España. Cada una tiene su papel, sus competencias y su forma de actuar, y no todas obligan igual. Aquí tienes una ficha de cada una, con las mismas nueve preguntas.</p>
+<nav class="chips" aria-label="Instituciones"><a href="#onu">Naciones Unidas</a><a href="#consejo-europa">Consejo de Europa</a><a href="#union-europea">Unión Europea</a><a href="#espana">España</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="croquis"><svg viewBox="0 0 900 330" role="img" aria-labelledby="ct cd">
+<title id="ct">Quién protege los derechos de las mujeres</title>
+<desc id="cd">Tres organizaciones internacionales, Naciones Unidas, el Consejo de Europa y la Unión Europea, fijan compromisos que España acepta. España los aplica a través del Estado, las comunidades autónomas y los ayuntamientos. No es una pirámide: cada una actúa en su ámbito.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#5b5166" stroke-width="1.5"/></marker></defs>
+<style>.t{font:700 18px "Atkinson Hyperlegible",system-ui,sans-serif}.s{font:15px "Atkinson Hyperlegible",system-ui,sans-serif}.l{stroke:#5b5166;stroke-width:1.3}</style>
+<a href="#onu"><rect x="20" y="20" width="270" height="92" rx="12" fill="#f1ecf7" stroke="#4a2770"/><text class="t" x="155" y="52" text-anchor="middle" fill="#4a2770">Naciones Unidas</text><text class="s" x="155" y="76" text-anchor="middle" fill="#4a2770">Mundial · CEDAW</text><text class="s" x="155" y="97" text-anchor="middle" fill="#4a2770">Sobre todo recomienda</text></a>
+<a href="#consejo-europa"><rect x="315" y="20" width="270" height="92" rx="12" fill="#e9f1f7" stroke="#1f5f8b"/><text class="t" x="450" y="52" text-anchor="middle" fill="#1f5f8b">Consejo de Europa</text><text class="s" x="450" y="76" text-anchor="middle" fill="#1f5f8b">46 Estados · Estambul, TEDH</text><text class="s" x="450" y="97" text-anchor="middle" fill="#1f5f8b">Sus sentencias obligan</text></a>
+<a href="#union-europea"><rect x="610" y="20" width="270" height="92" rx="12" fill="#e8f3ee" stroke="#2b6b4f"/><text class="t" x="745" y="52" text-anchor="middle" fill="#2b6b4f">Unión Europea</text><text class="s" x="745" y="76" text-anchor="middle" fill="#2b6b4f">27 Estados · directivas</text><text class="s" x="745" y="97" text-anchor="middle" fill="#2b6b4f">Obliga y puede multar</text></a>
+<line class="l" x1="155" y1="112" x2="370" y2="196" marker-end="url(#ar)"/>
+<line class="l" x1="450" y1="112" x2="450" y2="196" marker-end="url(#ar)"/>
+<line class="l" x1="745" y1="112" x2="530" y2="196" marker-end="url(#ar)"/>
+<text class="s" x="450" y="160" text-anchor="middle" fill="#5b5166" style="paint-order:stroke;stroke:#fff;stroke-width:6px">compromisos que España ha aceptado</text>
+<a href="#espana"><rect x="240" y="200" width="420" height="104" rx="12" fill="#f8ece9" stroke="#8a3b2e"/><text class="t" x="450" y="234" text-anchor="middle" fill="#8a3b2e">España</text><text class="s" x="450" y="260" text-anchor="middle" fill="#8a3b2e">Estado · comunidades autónomas · ayuntamientos</text><text class="s" x="450" y="284" text-anchor="middle" fill="#8a3b2e">Los aplica y responde de ellos</text></a>
+</svg></div>
+<p class="nota"><b>No es una pirámide.</b> Naciones Unidas no está por encima de la Unión Europea, ni la Unión Europea por encima del Consejo de Europa. Cada institución actúa en su ámbito y con sus herramientas. Lo que tienen en común es que España ha aceptado sus compromisos, y es España quien tiene que cumplirlos.</p>
+<h2 style="font-size:26px;margin:0 0 12px">De un vistazo</h2>
+<table class="vistazo">
+<thead><tr><th></th><th>Naciones Unidas</th><th>Consejo de Europa</th><th>Unión Europea</th><th>España</th></tr></thead>
+<tbody>
+<tr><th>¿Obliga?</th><td>El tratado sí; las recomendaciones, no</td><td>Los convenios y las sentencias del TEDH, sí</td><td>Sí, y por encima de la ley nacional</td><td>Sí, directamente</td></tr>
+<tr><th>Si un Estado incumple</th><td>Señalamiento público y seguimiento</td><td>Reparación e indemnización; supervisión</td><td>Procedimiento de infracción y multas</td><td>Tribunales, responsabilidad, amparo</td></tr>
+<tr><th>Una mujer puede acudir</th><td>Comité CEDAW, tras agotar la vía española</td><td>TEDH, tras agotar la vía española</td><td>A través de un juez español</td><td>Denuncia, 016, juzgados, servicios</td></tr>
+</tbody></table>
+<section class="inst" id="onu" style="--c:#4a2770">
+<div class="inst-cab"><h2>Naciones Unidas</h2><span>Mundial · 193 Estados</span></div>
+<div class="qas">
+<div class="qa"><h3><span class="n">1</span>¿Qué es y por qué existe?</h3><p>Organización internacional creada en 1945 para mantener la paz y fomentar la cooperación entre Estados. Su Carta ya reconoce la igualdad de derechos de mujeres y hombres. No es un gobierno mundial: sus normas obligan solo a los Estados que las aceptan.</p></div>
+<div class="qa"><h3><span class="n">2</span>¿Qué organismos se ocupan específicamente de los derechos de las mujeres?</h3><p>El <b>Comité CEDAW</b> (23 personas expertas independientes), <b>ONU Mujeres</b>, la <b>Comisión de la Condición Jurídica y Social de la Mujer</b> (CSW), la <b>Relatora Especial sobre la violencia contra las mujeres y las niñas</b> y el <b>Grupo de Trabajo sobre la discriminación contra las mujeres y las niñas</b>. El <b>Consejo de Derechos Humanos</b> revisa además a cada Estado en el Examen Periódico Universal.</p></div>
+<div class="qa"><h3><span class="n">3</span>¿Cuáles son sus competencias?</h3><p>No legisla para los Estados. Negocia tratados que cada Estado decide ratificar, vigila cómo se cumplen, fija estándares y hace recomendaciones. Mucho de su trabajo se mezcla con la cooperación al desarrollo.</p></div>
+<div class="qa"><h3><span class="n">4</span>¿Qué instrumentos jurídicos produce?</h3><p>Tratados: la <b>Convención sobre la eliminación de todas las formas de discriminación contra la mujer (CEDAW, 1979)</b> y su <b>Protocolo Facultativo (1999)</b>. Declaraciones y resoluciones de la Asamblea General, como la Declaración sobre la eliminación de la violencia contra la mujer (1993). La Declaración y Plataforma de Acción de Beijing (1995). Y los textos del Comité CEDAW: recomendaciones generales (por ejemplo, la 19 y la 35 sobre violencia), observaciones finales a cada país y dictámenes sobre casos individuales.</p></div>
+<div class="qa"><h3><span class="n">5</span>¿Qué fuerza vinculante tienen?</h3><p>La CEDAW <b>obliga</b> a los Estados que la han ratificado; España, desde 1984. Las declaraciones, la Plataforma de Beijing, las recomendaciones generales y las observaciones finales <b>no son obligatorias</b>, pero son la interpretación autorizada del tratado y orientan a los tribunales.</p></div>
+<div class="qa"><h3><span class="n">6</span>¿Quién supervisa su cumplimiento?</h3><p>El <b>Comité CEDAW</b>. Cada Estado le presenta informes periódicos; el Comité los examina en una sesión pública, escucha también a las organizaciones de mujeres (los llamados informes sombra) y publica sus observaciones finales.</p></div>
+<div class="qa"><h3><span class="n">7</span>¿Qué sucede cuando un Estado incumple?</h3><p>No hay multas ni sanciones. El Comité señala el incumplimiento, pide medidas concretas, hace seguimiento y puede abrir una investigación si hay violaciones graves o sistemáticas. La fuerza es política y pública: el Estado queda señalado ante la comunidad internacional.</p></div>
+<div class="qa"><h3><span class="n">8</span>¿Cómo puede una mujer acudir a sus mecanismos de protección?</h3><p>Con el Protocolo Facultativo, una mujer o un grupo de mujeres —o una organización en su nombre y con su consentimiento— puede presentar una <b>comunicación individual</b> al Comité CEDAW, después de haber agotado las vías judiciales españolas y si el asunto no está ya ante otro organismo internacional. El Comité responde con un dictamen.</p></div>
+<div class="qa"><h3><span class="n">9</span>¿Qué efectos jurídicos tienen sus decisiones en España?</h3><p>La CEDAW forma parte del derecho español desde su publicación en el BOE (artículo 96.1 de la Constitución), y los derechos fundamentales se interpretan de acuerdo con ella (artículo 10.2). El valor de los dictámenes sigue discutido. En el caso de Ángela González Carreño, el Comité condenó a España en 2014 y el Tribunal Supremo admitió en 2018 (STS 1263/2018) que ese dictamen podía servir de base para reclamar al Estado.</p></div>
+</div>
+<p class="vbib"><a href="/internacional/">Ver sus documentos en la sección Internacional de la biblioteca →</a></p>
+</section><section class="inst" id="consejo-europa" style="--c:#1f5f8b">
+<div class="inst-cab"><h2>Consejo de Europa</h2><span>Europa · 46 Estados</span></div>
+<div class="qas">
+<div class="qa"><h3><span class="n">1</span>¿Qué es y por qué existe?</h3><p>Organización europea creada en 1949, con sede en Estrasburgo, para proteger los derechos humanos, la democracia y el Estado de derecho. <b>No es la Unión Europea</b>: es más amplia y más antigua. España es miembro desde 1977.</p></div>
+<div class="qa"><h3><span class="n">2</span>¿Qué organismos se ocupan específicamente de los derechos de las mujeres?</h3><p>El <b>Tribunal Europeo de Derechos Humanos</b> (TEDH), el <b>GREVIO</b> (grupo de personas expertas que vigila el Convenio de Estambul) y el Comité de las Partes de ese Convenio, la <b>Comisión de Igualdad de Género</b>, el <b>Comité Europeo de Derechos Sociales</b> y el <b>GRETA</b> (contra la trata).</p></div>
+<div class="qa"><h3><span class="n">3</span>¿Cuáles son sus competencias?</h3><p>Elabora convenios que los Estados ratifican y, a través del Tribunal, juzga si un Estado ha violado los derechos del Convenio Europeo de Derechos Humanos.</p></div>
+<div class="qa"><h3><span class="n">4</span>¿Qué instrumentos jurídicos produce?</h3><p>El <b>Convenio Europeo de Derechos Humanos (1950)</b>; el <b>Convenio de Estambul (2011)</b>, sobre prevención y lucha contra la violencia contra las mujeres y la violencia doméstica; la <b>Carta Social Europea</b>; el Convenio contra la trata de seres humanos (2005); las sentencias del TEDH; los informes del GREVIO y las recomendaciones del Comité de Ministros.</p></div>
+<div class="qa"><h3><span class="n">5</span>¿Qué fuerza vinculante tienen?</h3><p>Los convenios ratificados <b>obligan</b>. Las <b>sentencias del TEDH son obligatorias</b> para el Estado condenado (artículo 46 del Convenio). Los informes del GREVIO y las recomendaciones <b>no son obligatorios</b>.</p></div>
+<div class="qa"><h3><span class="n">6</span>¿Quién supervisa su cumplimiento?</h3><p>El <b>Comité de Ministros</b> vigila que los Estados ejecuten las sentencias del TEDH. El <b>GREVIO</b> evalúa a cada país con cuestionarios, visitas e informes, y el Comité de las Partes le hace recomendaciones.</p></div>
+<div class="qa"><h3><span class="n">7</span>¿Qué sucede cuando un Estado incumple?</h3><p>Si el TEDH condena, el Estado tiene que reparar: pagar la indemnización que fije el Tribunal y cambiar lo que causó la violación, a veces sus leyes o sus prácticas. Si no lo hace, el Comité de Ministros lo mantiene bajo supervisión y puede llevar el caso de nuevo al Tribunal. Con el Convenio de Estambul no hay sanciones: hay informes públicos y recomendaciones.</p></div>
+<div class="qa"><h3><span class="n">8</span>¿Cómo puede una mujer acudir a sus mecanismos de protección?</h3><p>Puede presentar una <b>demanda individual ante el TEDH</b>, después de agotar las vías españolas (incluido el recurso de amparo ante el Tribunal Constitucional) y en los cuatro meses siguientes a la última decisión. Las organizaciones autorizadas pueden presentar además <b>reclamaciones colectivas</b> ante el Comité Europeo de Derechos Sociales, procedimiento que España aplica desde 2021.</p></div>
+<div class="qa"><h3><span class="n">9</span>¿Qué efectos jurídicos tienen sus decisiones en España?</h3><p>El Convenio Europeo y el de Estambul forman parte del derecho español, y la jurisprudencia del TEDH guía la interpretación de los derechos fundamentales (artículo 10.2 de la Constitución). Desde 2015, si el TEDH declara que España violó un derecho, se puede pedir la <b>revisión</b> de la sentencia española firme ante el Tribunal Supremo.</p></div>
+</div>
+<p class="vbib"><a href="/europa/">Ver sus documentos en la sección Europa de la biblioteca →</a></p>
+</section><section class="inst" id="union-europea" style="--c:#2b6b4f">
+<div class="inst-cab"><h2>Unión Europea</h2><span>Europa · 27 Estados</span></div>
+<div class="qas">
+<div class="qa"><h3><span class="n">1</span>¿Qué es y por qué existe?</h3><p>Unión de 27 Estados que han cedido parte de sus competencias para decidir juntos. La igualdad entre mujeres y hombres es uno de sus valores y objetivos (artículos 2 y 3 del Tratado de la Unión Europea).</p></div>
+<div class="qa"><h3><span class="n">2</span>¿Qué organismos se ocupan específicamente de los derechos de las mujeres?</h3><p>La <b>Comisión Europea</b>, que propone las normas; el <b>Parlamento Europeo</b>, con su Comisión de Derechos de las Mujeres e Igualdad de Género (FEMM); el <b>Consejo</b>, donde se reúnen los Gobiernos; el <b>Tribunal de Justicia</b> (TJUE); el <b>Instituto Europeo de la Igualdad de Género</b> (EIGE) y la <b>Agencia de los Derechos Fundamentales</b> (FRA).</p></div>
+<div class="qa"><h3><span class="n">3</span>¿Cuáles son sus competencias?</h3><p>Solo puede actuar en lo que le atribuyen los Tratados. En igualdad, sobre todo: igualdad de trato en el empleo y la retribución, lucha contra la discriminación y, desde 2024, normas mínimas penales contra ciertas formas de violencia contra las mujeres.</p></div>
+<div class="qa"><h3><span class="n">4</span>¿Qué instrumentos jurídicos produce?</h3><p>Tratados y la <b>Carta de los Derechos Fundamentales</b> (artículos 21 y 23). <b>Reglamentos</b> y <b>directivas</b>, por ejemplo la de igualdad de trato en el empleo (2006/54/CE), la de transparencia retributiva (2023/970) y la de lucha contra la violencia contra las mujeres y la violencia doméstica (2024/1385). También <b>sentencias del TJUE</b>, y recomendaciones y estrategias.</p></div>
+<div class="qa"><h3><span class="n">5</span>¿Qué fuerza vinculante tienen?</h3><p>Es el nivel que <b>más obliga</b>. Los reglamentos se aplican directamente. Las directivas obligan a conseguir un resultado y cada Estado debe pasarlas a su ley en un plazo; la de violencia, antes del 14 de junio de 2027. El derecho de la Unión prevalece sobre la ley nacional que lo contradiga. Las recomendaciones y estrategias no obligan.</p></div>
+<div class="qa"><h3><span class="n">6</span>¿Quién supervisa su cumplimiento?</h3><p>La <b>Comisión Europea</b>, como guardiana de los Tratados, y el <b>Tribunal de Justicia</b>.</p></div>
+<div class="qa"><h3><span class="n">7</span>¿Qué sucede cuando un Estado incumple?</h3><p>La Comisión abre un <b>procedimiento de infracción</b>: primero avisa, después exige, y al final puede llevar al Estado ante el Tribunal de Justicia, que puede imponerle <b>multas</b>. Además, si una directiva no se ha traspuesto a tiempo, a veces se puede invocar directamente frente al Estado y reclamarle los daños causados.</p></div>
+<div class="qa"><h3><span class="n">8</span>¿Cómo puede una mujer acudir a sus mecanismos de protección?</h3><p>No puede demandar al Estado directamente ante el Tribunal de Justicia. Invoca el derecho de la Unión ante un <b>juez español</b>, que puede preguntar al TJUE cómo interpretarlo (la cuestión prejudicial). También puede presentar una queja a la Comisión o una petición al Parlamento Europeo.</p></div>
+<div class="qa"><h3><span class="n">9</span>¿Qué efectos jurídicos tienen sus decisiones en España?</h3><p>Efecto <b>directo y prioritario</b>: los jueces españoles aplican el derecho de la Unión y dejan de aplicar la norma española que lo contradiga. España está obligada a trasponer las directivas en plazo.</p></div>
+</div>
+<p class="vbib"><a href="/europa/">Ver sus documentos en la sección Europa de la biblioteca →</a></p>
+</section><section class="inst" id="espana" style="--c:#8a3b2e">
+<div class="inst-cab"><h2>España</h2><span>Estado, comunidades autónomas y ayuntamientos</span></div>
+<div class="qas">
+<div class="qa"><h3><span class="n">1</span>¿Qué es y por qué existe?</h3><p>Estado social y democrático de derecho (artículo 1 de la Constitución), organizado en Estado, comunidades y ciudades autónomas y entidades locales. Es quien tiene que hacer reales, en el día a día, los compromisos que ha aceptado fuera.</p></div>
+<div class="qa"><h3><span class="n">2</span>¿Qué organismos se ocupan específicamente de los derechos de las mujeres?</h3><p>El <b>Ministerio de Igualdad</b>, el <b>Instituto de las Mujeres</b> y la <b>Delegación del Gobierno contra la Violencia de Género</b>; los juzgados especializados en violencia sobre la mujer; la Fiscalía de Sala contra la Violencia sobre la Mujer; el Defensor del Pueblo; los organismos de igualdad de cada comunidad autónoma, como Emakunde en el País Vasco, y las áreas de igualdad de los ayuntamientos.</p></div>
+<div class="qa"><h3><span class="n">3</span>¿Cuáles son sus competencias?</h3><p>El Estado legisla en lo penal, lo procesal y lo laboral y fija las condiciones básicas de igualdad. Las comunidades autónomas tienen sus propias leyes de igualdad y contra la violencia y gestionan muchos servicios, como la atención social. Los ayuntamientos prestan los servicios más cercanos.</p></div>
+<div class="qa"><h3><span class="n">4</span>¿Qué instrumentos jurídicos produce?</h3><p>La <b>Constitución</b> (artículos 9.2 y 14), las <b>leyes orgánicas</b> (como la 1/2004 de violencia de género, la 3/2007 de igualdad y la 10/2022 de libertad sexual), las leyes autonómicas, los reglamentos, y los planes y estrategias, como el Pacto de Estado contra la Violencia de Género.</p></div>
+<div class="qa"><h3><span class="n">5</span>¿Qué fuerza vinculante tienen?</h3><p>Las leyes y reglamentos <b>obligan a todas las personas y a todos los poderes públicos</b>. Los planes y estrategias orientan las políticas, pero no se pueden exigir ante un juez como una ley.</p></div>
+<div class="qa"><h3><span class="n">6</span>¿Quién supervisa su cumplimiento?</h3><p>Los <b>juzgados y tribunales</b>, el <b>Tribunal Constitucional</b>, el <b>Defensor del Pueblo</b> y los defensores autonómicos, la Fiscalía y los parlamentos, que controlan a los Gobiernos.</p></div>
+<div class="qa"><h3><span class="n">7</span>¿Qué sucede cuando un Estado incumple?</h3><p>Aquí quien incumple es una administración o una persona. Se puede recurrir ante los tribunales, reclamar a la Administración su responsabilidad por los daños y, si se ha vulnerado un derecho fundamental, acudir en amparo al Tribunal Constitucional. Agotada esta vía, se abren los mecanismos internacionales.</p></div>
+<div class="qa"><h3><span class="n">8</span>¿Cómo puede una mujer acudir a sus mecanismos de protección?</h3><p>Puede denunciar ante la policía, el juzgado o la Fiscalía; llamar al <b>016</b>; acudir a los servicios de su comunidad autónoma o de su ayuntamiento; y pedir asistencia jurídica gratuita, a la que las víctimas de violencia de género tienen derecho sin tener que demostrar falta de recursos.</p></div>
+<div class="qa"><h3><span class="n">9</span>¿Qué efectos jurídicos tienen sus decisiones en España?</h3><p>Son decisiones españolas: se aplican directamente. Y deben respetar los tratados que España ha ratificado y el derecho de la Unión Europea.</p></div>
+</div>
+<p class="vbib"><a href="/espana/">Ver sus documentos en la sección España de la biblioteca →</a></p>
+</section>
+<p class="aviso">Esta página explica cómo funcionan las instituciones. No es asesoramiento jurídico: para un caso concreto, consulta con una abogada o con una asociación de mujeres juristas.</p>
+</div></main>
+<footer class="pie"><div class="wrap"><i lang="la">Vigilantibus, non dormientibus, iura subveniunt.</i> · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos.</div></footer>
+<script src="/bibliotecaria/bibliotecaria.js" defer></script>
+</body>
+</html>
