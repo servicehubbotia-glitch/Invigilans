@@ -92,6 +92,7 @@ main{padding:26px 0 40px}
 <a href="espana/"><b>España</b><span>976 documentos: Constitución, leyes estatales y autonómicas, Tribunal Constitucional, Tribunal Supremo e informes oficiales</span></a>
 <a href="europa/"><b>Europa</b><span>1301 documentos del Consejo de Europa y de la Unión Europea: tratados, TEDH, TJUE, GREVIO</span></a>
 <a href="internacional/"><b>Internacional</b><span>2083 documentos de la ONU, la OIT, la UNESCO y los tribunales penales internacionales</span></a>
+<a href="analisis/"><b>Análisis y propuestas</b><span>43 estudios, alegaciones y conclusiones de la Asociación de Mujeres Juristas Themis, enlazados con las leyes que analizan</span></a>
 </nav>
 <section class="temas" aria-labelledby="h-tem"><h2 id="h-tem">Temas</h2><a class="chip" href="espana/?tema=Violencia de género">Violencia de género</a><a class="chip" href="espana/?tema=Violencia sexual">Violencia sexual</a><a class="chip" href="espana/?tema=Violencia institucional">Violencia institucional</a><a class="chip" href="espana/?tema=Igualdad salarial">Igualdad salarial</a><a class="chip" href="espana/?tema=Maternidad y conciliación">Maternidad y conciliación</a><a class="chip" href="espana/?tema=Empleo y seguridad social">Empleo y seguridad social</a><a class="chip" href="espana/?tema=Salud sexual y reproductiva">Salud sexual y reproductiva</a><a class="chip" href="espana/?tema=Trata y explotación sexual">Trata y explotación sexual</a><a class="chip" href="espana/?tema=Representación y paridad">Representación y paridad</a><a class="chip" href="espana/?tema=Igualdad y discriminación por sexo">Igualdad y discriminación por sexo</a></section>
 <script>
@@ -124,7 +125,7 @@ document.getElementById('fb').addEventListener('submit',async ev=>{
   const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const q=norm(document.getElementById('qb').value.trim());const box=document.getElementById('res');
   if(!q){box.hidden=true;return}
-  if(!cat){cat=[];for(const[s,n]of[['espana','España'],['europa','Europa'],['internacional','Internacional']]){const d=await (await fetch(s+'/catalogo.json')).json();d.forEach(x=>{x.sec=s;x.secn=n});cat=cat.concat(d)}}
+  if(!cat){cat=[];for(const[s,n]of[['espana','España'],['europa','Europa'],['internacional','Internacional'],['analisis','Análisis']]){const d=await (await fetch(s+'/catalogo.json')).json();d.forEach(x=>{x.sec=s;x.secn=n});cat=cat.concat(d)}}
   const r=cat.filter(d=>norm(d.t+' '+d.g+' '+d.o).includes(q));
   const ul=el('ul','lista');
   r.slice(0,60).forEach(d=>{const li=el('li'),a=el('a',null,d.t);a.href=d.sec+'/doc/'+d.s+'.html';li.append(a,el('div','meta',[d.secn,d.o,d.f,d.g].filter(Boolean).join(' · ')));ul.append(li)});

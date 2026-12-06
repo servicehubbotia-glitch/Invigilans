@@ -8,6 +8,7 @@ Biblioteca de textos jurídicos sobre los derechos de las mujeres. Cada document
 - `espana/`: 976 documentos españoles, estatales y autonómicos.
 - `europa/`: 1301 documentos del Consejo de Europa y de la Unión Europea.
 - `internacional/`: 2083 documentos internacionales.
+- `analisis/`: 43 análisis, estudios y propuestas de la Asociación de Mujeres Juristas Themis, con resumen propio y enlace a su web. Los documentos son obra de Themis y no se alojan aquí.
 - `novedades/`: lo que publica cada día el BOE sobre los derechos de las mujeres.
 
 ## Vigilantes
