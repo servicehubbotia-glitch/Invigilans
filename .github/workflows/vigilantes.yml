@@ -1,0 +1,38 @@
+name: Vigilantes
+
+# Cada mañana revisa el BOE (incluido el suplemento del Tribunal Constitucional)
+# y añade a novedades.json lo que trata de los derechos de las mujeres.
+on:
+  schedule:
+    - cron: "41 7 * * *"   # 07:41 UTC, después de la publicación del BOE
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigilantes
+  cancel-in-progress: false
+
+jobs:
+  boe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar el BOE de los últimos 7 días
+        run: python3 vigilantes/vigila_boe.py --dias 7
+      - name: Guardar las novedades
+        run: |
+          if git diff --quiet novedades.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "Vigilantes de Invigilans"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add novedades.json
+          git commit -m "Novedades del BOE $(date -u +%Y-%m-%d)"
+          git push

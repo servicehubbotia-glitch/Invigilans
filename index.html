@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Biblioteca — Invigilans</title>
-<meta name="description" content="Vigilantibus, non dormientibus, iura subveniunt. Biblioteca de textos jurídicos de Invigilans">
+<title>Invigilans</title>
+<meta name="description" content="Vigilantibus, non dormientibus, iura subveniunt. Biblioteca jurídica y vigilancia diaria de los derechos de las mujeres.">
 <style>:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#17121d);--paper:light-dark(#ffffff,#221b2b);--ink:light-dark(#1d1724,#f1ecf6);--soft:light-dark(#5b5166,#c4b9cf);--vio:light-dark(#4a2770,#c9a8ef);--vioBg:light-dark(#4a2770,#2e1f45);--line:light-dark(#ddd6e4,#3b3048)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
@@ -36,15 +36,101 @@ main{padding:26px 0 40px}
 .lista a{font-weight:700;text-decoration:none}
 .lista .meta{color:var(--soft);font-size:15px}
 @media(max-width:560px){.ficha dl{grid-template-columns:1fr}.ficha dt{margin-top:6px}}
+
+.portada{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:34px;margin-top:8px}
+@media(max-width:760px){.portada{grid-template-columns:1fr}}
+.bloque-tit{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 6px}
+.bloque-tit h2{font-size:26px}
+.bloque-tit a{font-size:16px}
+.nov{list-style:none;margin:0;padding:0}
+.nov li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dia{border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center;padding:6px 0;height:max-content}
+.dia b{display:block;font-size:22px;line-height:1.1}
+.dia span{font-size:13px;text-transform:uppercase;color:var(--soft)}
+.nov a.tit{font-weight:700;text-decoration:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nov a.tit:hover{color:var(--vio);text-decoration:underline}
+.nov .meta{color:var(--soft);font-size:15px;margin-top:4px}
+.chip{display:inline-block;border:1px solid var(--vio);color:var(--vio);border-radius:999px;padding:1px 10px;font-size:14px;margin:4px 6px 0 0;text-decoration:none}
+.vacio{color:var(--soft);padding:14px 0}
+.secciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:34px 0 10px}
+.secciones a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.secciones a:hover{border-color:var(--vio)}
+.secciones b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--vio);display:block}
+.secciones span{color:var(--soft);font-size:15px}
+.temas{margin:24px 0}
+.temas h2{font-size:26px;margin-bottom:8px}
+.buscador{display:flex;gap:10px;margin:22px 0 0}
+.buscador input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.buscador button{font:inherit;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:#fff;color:#4a2770;cursor:pointer}
+#res{margin-top:18px}
+.fuente{color:var(--soft);font-size:14px;margin-top:8px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <div class="migas">Invigilans</div>
-<p lang="la" style="font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,26px);margin:0 0 4px;color:#fff">Vigilantibus, non dormientibus, iura subveniunt.</p><p style="margin:0 0 18px">El derecho ayuda a quienes vigilan, no a quienes duermen.</p><h1>Biblioteca de Invigilans</h1><p>Textos jurídicos sobre los derechos de las mujeres, con enlace a la fuente oficial.</p>
+<p lang="la" style="font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,26px);margin:0 0 4px;color:#fff">Vigilantibus, non dormientibus, iura subveniunt.</p>
+<p style="margin:0 0 18px">El derecho ayuda a quienes vigilan, no a quienes duermen.</p>
+<h1>Invigilans</h1>
+<p>Biblioteca jurídica y vigilancia diaria de los derechos de las mujeres en España, en Europa y en el derecho internacional. Cada documento enlaza a su fuente oficial.</p>
+<form class="buscador" role="search" id="fb"><input id="qb" type="search" placeholder="Buscar en toda la biblioteca: ley, sentencia, convenio…" aria-label="Buscar en toda la biblioteca"><button>Buscar</button></form>
 </div></header>
 <main><div class="wrap">
-<ul class="lista"><li><a href="espana/">España</a><div class="meta">976 documentos: Constitución, leyes estatales y autonómicas, sentencias del Tribunal Constitucional y del Tribunal Supremo e informes oficiales</div></li><li><a href="europa/">Europa</a><div class="meta">745 documentos del Consejo de Europa y de la Unión Europea: tratados, sentencias del TEDH y del TJUE, decisiones e informes</div></li><li><a href="internacional/">Internacional</a><div class="meta">2083 documentos de la ONU, la OIT, la UNESCO y los tribunales penales internacionales</div></li></ul>
+<div id="res" hidden></div>
+<div class="portada">
+<section aria-labelledby="h-nov">
+<div class="bloque-tit"><h2 id="h-nov">Novedades</h2><a href="novedades/">Todas las novedades →</a></div>
+<ul class="nov" id="nov"><li class="vacio">Cargando…</li></ul>
+<p class="fuente" id="fuente"></p>
+</section>
+<section aria-labelledby="h-age">
+<div class="bloque-tit"><h2 id="h-age">Agenda</h2></div>
+<ul class="nov" id="age"><li class="vacio">Cargando…</li></ul>
+</section>
+</div>
+<nav class="secciones" aria-label="Biblioteca">
+<a href="espana/"><b>España</b><span>976 documentos: Constitución, leyes estatales y autonómicas, Tribunal Constitucional, Tribunal Supremo e informes oficiales</span></a>
+<a href="europa/"><b>Europa</b><span>745 documentos del Consejo de Europa y de la Unión Europea: tratados, TEDH, TJUE, GREVIO</span></a>
+<a href="internacional/"><b>Internacional</b><span>2083 documentos de la ONU, la OIT, la UNESCO y los tribunales penales internacionales</span></a>
+</nav>
+<section class="temas" aria-labelledby="h-tem"><h2 id="h-tem">Temas</h2><a class="chip" href="espana/?tema=Violencia de género">Violencia de género</a><a class="chip" href="espana/?tema=Violencia sexual">Violencia sexual</a><a class="chip" href="espana/?tema=Violencia institucional">Violencia institucional</a><a class="chip" href="espana/?tema=Igualdad salarial">Igualdad salarial</a><a class="chip" href="espana/?tema=Maternidad y conciliación">Maternidad y conciliación</a><a class="chip" href="espana/?tema=Empleo y seguridad social">Empleo y seguridad social</a><a class="chip" href="espana/?tema=Salud sexual y reproductiva">Salud sexual y reproductiva</a><a class="chip" href="espana/?tema=Trata y explotación sexual">Trata y explotación sexual</a><a class="chip" href="espana/?tema=Representación y paridad">Representación y paridad</a><a class="chip" href="espana/?tema=Igualdad y discriminación por sexo">Igualdad y discriminación por sexo</a></section>
+<script>
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function fila(fecha,tit,href,meta,temas){
+  const li=el('li'),d=el('div','dia'),[y,m,dd]=fecha.split('-');
+  d.append(el('b',null,+dd),el('span',null,MES[+m-1]+' '+y.slice(2)));
+  const c=el('div'),a=el('a','tit',tit);a.href=href;a.rel='noopener';
+  c.append(a,el('div','meta',meta));
+  (temas||[]).forEach(t=>{const k=el('a','chip',t);k.href='novedades/?tema='+encodeURIComponent(t);c.append(k)});
+  li.append(d,c);return li}
+fetch('novedades.json').then(r=>r.json()).then(j=>{
+  const ul=document.getElementById('nov');ul.replaceChildren();
+  const v=j.novedades.filter(n=>n.nivel!=='convenio').slice(0,8);
+  if(!v.length)ul.append(el('li','vacio','Sin novedades en los últimos días.'));
+  v.forEach(n=>ul.append(fila(n.fecha,n.titulo,n.enlace,n.fuente+' · '+n.organismo,n.temas)));
+  document.getElementById('fuente').textContent='Revisado automáticamente cada mañana en el BOE (incluidas las sentencias del Tribunal Constitucional). Última revisión: '+j.actualizado+'.';
+}).catch(()=>{document.getElementById('nov').replaceChildren(el('li','vacio','No se han podido cargar las novedades.'))});
+fetch('agenda.json').then(r=>r.json()).then(j=>{
+  const ul=document.getElementById('age');ul.replaceChildren();
+  const hoy=new Date().toISOString().slice(0,10);
+  const v=j.actividades.filter(a=>a.fecha>=hoy).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  if(!v.length)ul.append(el('li','vacio','No hay actividades anunciadas por ahora.'));
+  v.forEach(a=>ul.append(fila(a.fecha,a.titulo,a.enlace||'#',a.lugar||'',[])));
+});
+let cat=null;
+document.getElementById('fb').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const q=norm(document.getElementById('qb').value.trim());const box=document.getElementById('res');
+  if(!q){box.hidden=true;return}
+  if(!cat){cat=[];for(const[s,n]of[['espana','España'],['europa','Europa'],['internacional','Internacional']]){const d=await (await fetch(s+'/catalogo.json')).json();d.forEach(x=>{x.sec=s;x.secn=n});cat=cat.concat(d)}}
+  const r=cat.filter(d=>norm(d.t+' '+d.g+' '+d.o).includes(q));
+  const ul=el('ul','lista');
+  r.slice(0,60).forEach(d=>{const li=el('li'),a=el('a',null,d.t);a.href=d.sec+'/doc/'+d.s+'.html';li.append(a,el('div','meta',[d.secn,d.o,d.f,d.g].filter(Boolean).join(' · ')));ul.append(li)});
+  box.replaceChildren(el('p','cuenta',r.length+' documentos'+(r.length>60?' (se muestran 60; afina la búsqueda o entra en cada sección)':'')),ul);box.hidden=false;
+});
+</script>
 <p class="aviso">Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.</p>
 </div></main>
 </body>

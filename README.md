@@ -8,6 +8,13 @@ Biblioteca de textos jurídicos sobre los derechos de las mujeres. Cada document
 - `espana/`: 976 documentos españoles, estatales y autonómicos.
 - `europa/`: 745 documentos del Consejo de Europa y de la Unión Europea.
 - `internacional/`: 2083 documentos internacionales.
+- `novedades/`: lo que publica cada día el BOE sobre los derechos de las mujeres.
+
+## Vigilantes
+
+Cada mañana, el flujo `.github/workflows/vigilantes.yml` ejecuta `vigilantes/vigila_boe.py`: lee el sumario oficial del BOE (API de datos abiertos), incluido el suplemento del Tribunal Constitucional, y añade a `novedades.json` las disposiciones y sentencias que tratan de los derechos de las mujeres, clasificadas por temas.
+
+La agenda está en `agenda.json`: cada actividad lleva `fecha` (AAAA-MM-DD), `titulo`, `lugar` y `enlace`.
 
 Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.
 
