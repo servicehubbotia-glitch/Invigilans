@@ -96,8 +96,13 @@
 
   /* ---------- interfaz ---------- */
   const CSS = `
-.ib-boton{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:10px;background:#4a2770;color:#fff;border:0;border-radius:999px;padding:10px 18px 10px 10px;font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 6px 22px rgba(40,20,60,.28);cursor:pointer}
-.ib-boton img,.ib-boton svg{width:46px;height:46px;border-radius:50%;background:#fff}
+.ib-boton{position:fixed;right:18px;bottom:14px;z-index:9999;background:none;border:0;padding:0;cursor:pointer;transition:all .25s ease}
+.ib-boton img{display:block;width:170px;height:auto;filter:drop-shadow(0 8px 14px rgba(40,20,60,.28))}
+.ib-boton:hover img{transform:translateY(-4px) rotate(-2deg)}
+.ib-bocadillo{position:absolute;right:136px;top:8px;white-space:nowrap;background:#fff;color:#4a2770;border:2px solid #4a2770;border-radius:16px 16px 4px 16px;padding:6px 12px;font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 4px 12px rgba(40,20,60,.15)}
+.ib-boton.abierto{right:calc(min(440px,100vw - 24px) + 30px);bottom:22px}
+.ib-boton.abierto img{width:120px}
+.ib-boton.abierto .ib-bocadillo{display:none}
 .ib-panel{position:fixed;right:22px;bottom:22px;z-index:10000;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 44px));display:flex;flex-direction:column;background:#fff;color:#1d1724;border:1px solid #ddd6e4;border-radius:18px;box-shadow:0 12px 40px rgba(40,20,60,.3);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
 .ib-panel[hidden]{display:none}
 .ib-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:3px solid #4a2770}
@@ -124,7 +129,7 @@
 .ib-pie input{flex:1;font:inherit;padding:10px 12px;border:1px solid #ddd6e4;border-radius:12px}
 .ib-pie button{font:inherit;font-weight:700;background:#4a2770;color:#fff;border:0;border-radius:12px;padding:0 16px;cursor:pointer}
 .ib-aviso{margin:6px 2px 0;color:#5b5166;font-size:12.5px}
-@media(max-width:520px){.ib-boton span{display:none}.ib-boton{padding:8px}}
+@media(max-width:760px){.ib-boton img{width:96px}.ib-bocadillo{right:78px;font-size:13px}.ib-boton.abierto{display:none}}
 `;
   const LIBRO = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#f3edf8"/><path d="M12 14h11a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H12z" fill="#4a2770"/><path d="M36 14H27a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h10z" fill="#7a4fae"/><circle cx="18" cy="21" r="1.6" fill="#fff"/><circle cx="30" cy="21" r="1.6" fill="#fff"/><path d="M20 26q4 3 8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
   const IMG = "/bibliotecaria/bibliotecaria.png";
@@ -143,7 +148,9 @@
   function montar() {
     const st = el("style"); st.textContent = CSS; document.head.append(st);
     const boton = el("button", "ib-boton"); boton.type = "button"; boton.setAttribute("aria-label", "Abrir la bibliotecaria de Invigilans");
-    boton.append(avatar(), el("span", null, "Bibliotecaria"));
+    const fig = new Image(); fig.src = "/bibliotecaria/bibliotecaria-entera.webp"; fig.alt = "";
+    fig.width = 150; fig.height = 148;
+    boton.append(el("span", "ib-bocadillo", "¿Te ayudo a buscar?"), fig);
     panel = el("section", "ib-panel"); panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Bibliotecaria de Invigilans");
     const cab = el("div", "ib-cab"); const tt = el("div");
     tt.append(el("b", null, "Bibliotecaria Invigilans"), el("span", null, "¿Qué quieres conocer hoy?"));
@@ -165,8 +172,8 @@
       .forEach((t) => { const b = el("button", null, t); b.type = "button"; b.onclick = () => preguntar(t); ej.append(b); });
     saludo.append(ej); msgs.append(saludo);
 
-    boton.onclick = () => { panel.hidden = false; boton.hidden = true; input.focus(); cargar(); };
-    const close = () => { panel.hidden = true; boton.hidden = false; boton.focus(); };
+    boton.onclick = () => { if (!panel.hidden) { close(); return; } panel.hidden = false; boton.classList.add("abierto"); input.focus(); cargar(); };
+    const close = () => { panel.hidden = true; boton.classList.remove("abierto"); boton.focus(); };
     cerrar.onclick = close;
     panel.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     f.onsubmit = (e) => { e.preventDefault(); const t = input.value.trim(); if (t) { input.value = ""; preguntar(t); } };
