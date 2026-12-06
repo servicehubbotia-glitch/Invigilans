@@ -8,3 +8,7 @@ Biblioteca de textos jurídicos sobre los derechos de las mujeres. Cada document
 - `internacional/`: 2083 documentos internacionales.
 
 Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.
+
+## Licencia
+
+El contenido propio de Invigilans se publica con la licencia [CC BY-NC-SA 4.0](LICENSE.md). Los textos oficiales pertenecen a los organismos que los publican y se rigen por sus propias condiciones.
