@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca europea — Invigilans</title>
+<meta name="description" content="Biblioteca europea de Invigilans">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#17121d);--paper:light-dark(#ffffff,#221b2b);--ink:light-dark(#1d1724,#f1ecf6);--soft:light-dark(#5b5166,#c4b9cf);--vio:light-dark(#4a2770,#c9a8ef);--vioBg:light-dark(#4a2770,#2e1f45);--line:light-dark(#ddd6e4,#3b3048)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--vio)}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--vioBg);color:#fff;padding:22px 0}
+.top a{color:#fff}
+.top .migas{font-size:16px;margin-bottom:8px;color:#e9ddf7}
+.top h1{font-size:clamp(26px,4.5vw,40px)}
+.top p{margin:8px 0 0;color:#e9ddf7}
+main{padding:26px 0 40px}
+.ficha{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ficha dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 18px;margin:0}
+.ficha dt{color:var(--soft);font-weight:700}
+.ficha dd{margin:0;overflow-wrap:anywhere}
+.bloque{display:inline-block;border:2px solid var(--vio);color:var(--vio);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.oficial{display:inline-block;margin-top:20px;background:var(--vio);color:var(--paper);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.resumen{margin-top:22px}
+.resumen h2{font-size:22px;margin-bottom:6px}
+.aviso{margin-top:22px;padding:14px 16px;border-left:4px solid var(--vio);background:var(--paper);color:var(--soft);font-size:16px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filtros input,.filtros select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.filtros input{flex:1 1 260px}
+.cuenta{color:var(--soft);margin:4px 0 14px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.lista a{font-weight:700;text-decoration:none}
+.lista .meta{color:var(--soft);font-size:15px}
+@media(max-width:560px){.ficha dl{grid-template-columns:1fr}.ficha dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="migas"><a href="../">Biblioteca</a></div>
+<h1>Biblioteca europea</h1><p>Tratados, sentencias, decisiones e informes del Consejo de Europa y de la Unión Europea sobre los derechos de las mujeres.</p>
+</div></header>
+<main><div class="wrap">
+<div class="filtros" role="search">
+<input id="q" type="search" placeholder="Buscar por título o signatura" aria-label="Buscar">
+<select id="o" aria-label="Organismo"><option value="">Todos los organismos</option><option value="Tribunal Europeo de Derechos Humanos">Tribunal Europeo de Derechos Humanos (348)</option><option value="Comité Europeo de Derechos Sociales">Comité Europeo de Derechos Sociales (139)</option><option value="Tribunal de Justicia de la Unión Europea">Tribunal de Justicia de la Unión Europea (109)</option><option value="Comité de Ministros del Consejo de Europa">Comité de Ministros del Consejo de Europa (41)</option><option value="Parlamento Europeo y Consejo de la Unión Europea">Parlamento Europeo y Consejo de la Unión Europea (15)</option><option value="Consejo de Europa">Consejo de Europa (11)</option><option value="GREVIO">GREVIO (10)</option><option value="Tribunal Superior de Justicia de Galicia (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de Galicia (España) · Tribunal de Justicia de la Unión Europea (receptor) (10)</option><option value="Consejo de la Unión Europea">Consejo de la Unión Europea (9)</option><option value="Comisión Europea">Comisión Europea (5)</option><option value="Comité de las Partes del Convenio de Estambul">Comité de las Partes del Convenio de Estambul (3)</option><option value="GRETA">GRETA (3)</option><option value="Unión Europea">Unión Europea (3)</option><option value="Tribunal Superior de Justicia de Cataluña (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de Cataluña (España) · Tribunal de Justicia de la Unión Europea (receptor) (3)</option><option value="Audiencia provincial de Tarragona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Audiencia provincial de Tarragona (España) · Tribunal de Justicia de la Unión Europea (receptor) (2)</option><option value="Juzgado de lo Social de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (2)</option><option value="Juzgado de lo Social de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor) (2)</option><option value="Juzgado de lo Social n° 3 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 3 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (2)</option><option value="Tribunal Superior de Justicia de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor) (2)</option><option value="Audiencia Nacional (España) · Tribunal de Justicia de la Unión Europea (receptor)">Audiencia Nacional (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Contencioso-Administrativo n° 2 de Vigo (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Contencioso-Administrativo n° 2 de Vigo (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social de Cádiz (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social de Cádiz (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social de Gerona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social de Gerona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social de Lleida (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social de Lleida (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n ° 33 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n ° 33 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social no 15 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social no 15 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social no 26 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social no 26 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social no 3 de Huelva (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social no 3 de Huelva (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social no 33 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social no 33 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social no41 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social no41 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n° 1 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 1 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n° 1 de Sevilla (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 1 de Sevilla (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n° 26 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 26 de Barcelona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n° 3 de Pamplona (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 3 de Pamplona (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n° 30 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 30 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social n° 33 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social n° 33 de Madrid (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social número 1 de Córdoba (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social número 1 de Córdoba (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Juzgado de lo Social Único de Algeciras (España) · Tribunal de Justicia de la Unión Europea (receptor)">Juzgado de lo Social Único de Algeciras (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal Superior de Justicia de Canarias (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de Canarias (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal Superior de Justicia de Castilla y León (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de Castilla y León (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal Superior de Justicia de Cataluña — Sala Social (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de Cataluña — Sala Social (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal Superior de Justicia de la Comunidad Autónoma del País Vasco (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de la Comunidad Autónoma del País Vasco (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal Superior de Justicia de la Comunidad Valenciana (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia de la Comunidad Valenciana (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal Superior de Justicia del País Vasco (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal Superior de Justicia del País Vasco (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option><option value="Tribunal de Instancia de Badajoz, Sección de lo Social, plaza judicial no 4 (España) · Tribunal de Justicia de la Unión Europea (receptor)">Tribunal de Instancia de Badajoz, Sección de lo Social, plaza judicial no 4 (España) · Tribunal de Justicia de la Unión Europea (receptor) (1)</option></select>
+<select id="b" aria-label="Bloque"><option value="">Todos los bloques</option><option value="DECISIÓN">DECISIÓN</option><option value="INFORME">INFORME</option><option value="NORMA">NORMA</option></select>
+<select id="a" aria-label="Ámbito"><option value="">Todos los ámbitos</option><option value="Consejo de Europa">Consejo de Europa</option><option value="Unión Europea">Unión Europea</option></select>
+<label><input id="e" type="checkbox"> Solo con relación con España</label>
+</div>
+<p class="cuenta" id="cuenta"></p>
+<ul class="lista" id="lista"></ul>
+<script>
+(async()=>{
+const datos=await (await fetch('catalogo.json')).json();
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const a=document.getElementById('a'),q=document.getElementById('q'),o=document.getElementById('o'),b=document.getElementById('b'),e=document.getElementById('e');
+const lista=document.getElementById('lista'),cuenta=document.getElementById('cuenta');
+const pinta=()=>{
+  const t=norm(q.value.trim());
+  const r=datos.filter(d=>(!o.value||d.o===o.value)&&(!b.value||d.b===b.value)&&(!a.value||d.a===a.value)&&(!e.checked||d.e)&&(!t||norm(d.t+' '+d.g).includes(t)));
+  cuenta.textContent=r.length+' documentos';
+  lista.replaceChildren(...r.slice(0,300).map(d=>{const li=document.createElement('li');const a=document.createElement('a');a.href='doc/'+d.s+'.html';a.textContent=d.t;const m=document.createElement('div');m.className='meta';m.textContent=[d.o,d.f,d.g,d.b].filter(Boolean).join(' · ');li.append(a,m);return li;}));
+  if(r.length>300){const li=document.createElement('li');li.className='meta';li.textContent='Mostrando 300 de '+r.length+'. Afina la búsqueda.';lista.append(li);}
+};
+[q,o,b,a,e].forEach(x=>x.addEventListener('input',pinta));pinta();
+})();
+</script>
+<p class="aviso">Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.</p>
+</div></main>
+</body>
+</html>
