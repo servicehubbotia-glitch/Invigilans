@@ -59,9 +59,12 @@
     return m ? { url: `/instituciones/#${m[1]}`, nombre: m[2] } : { url: "/instituciones/", nombre: null };
   }
 
-  let datos = null;
-  async function cargar() {
-    if (datos) return datos;
+  let datos = null, cargando = null;
+  function cargar() {
+    if (!cargando) cargando = cargarTodo();
+    return cargando;
+  }
+  async function cargarTodo() {
     datos = [];
     await Promise.all(SECCIONES.map(async ([s, nombre]) => {
       try {
