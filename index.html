@@ -75,6 +75,10 @@ main{padding:8px 0 48px}
 .nov2 a.tit{font-weight:700;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nov2 a.tit:hover{color:var(--vio);text-decoration:underline}
 .nov2 .meta{color:var(--soft);font-size:15px;margin-top:3px}
+.heroe{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.heroe-txt{flex:1}
+.heroe-img{width:min(300px,24vw);height:auto;flex:none}
+@media(max-width:760px){.heroe-img{display:none}}
 .lema{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--vio);margin:0 0 2px}
 #res{margin-top:18px}
 .fuente{color:var(--soft);font-size:14px;margin-top:8px}
@@ -87,11 +91,12 @@ main{padding:8px 0 48px}
 </div></nav>
 <header class="top"><div class="wrap">
 <div class="migas"></div>
-<p class="lema" lang="la">Vigilantibus, non dormientibus, iura subveniunt.</p>
+<div class="heroe"><div class="heroe-txt"><p class="lema" lang="la">Vigilantibus, non dormientibus, iura subveniunt.</p>
 <p style="margin:0 0 20px">El derecho ayuda a quienes vigilan, no a quienes duermen.</p>
 <h1>Biblioteca jurídica y vigilancia de los derechos de las mujeres</h1>
 <p>Leyes, sentencias e informes de España, Europa y el derecho internacional, cada uno enlazado a su fuente oficial, y lo que publica cada día el BOE.</p>
-<form class="buscador" role="search" id="fb"><input id="qb" type="search" placeholder="Buscar en toda la biblioteca: ley, sentencia, convenio…" aria-label="Buscar en toda la biblioteca"><button>Buscar</button></form>
+<form class="buscador" role="search" id="fb"><input id="qb" type="search" placeholder="Buscar en toda la biblioteca: ley, sentencia, convenio…" aria-label="Buscar en toda la biblioteca"><button>Buscar</button></form></div>
+<img class="heroe-img" src="/bibliotecaria/invigilans-libro.webp" alt="La Bibliotecaria de Invigilans: un libro morado con gafas, sombrero y el símbolo de la mujer" width="320" height="315"></div>
 </div></header>
 <main><div class="wrap">
 <div id="res" hidden></div>
