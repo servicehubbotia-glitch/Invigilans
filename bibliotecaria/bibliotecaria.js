@@ -31,6 +31,7 @@
     [/vicaria/, ["vicaria"], []],
     [/digital|internet|redes sociales|ciber/, ["digital", "ciberacoso", "internet"], []],
     [/orden de proteccion|alejamiento/, ["orden de proteccion", "alejamiento"], []],
+    [/cedaw/, ["cedaw", "convencion sobre la eliminacion de todas las formas de discriminacion contra la mujer", "comite para la eliminacion de la discriminacion contra la mujer"], []],
   ];
 
   const AMBITOS = [
@@ -42,7 +43,21 @@
   const PAISES = ["alemania", "francia", "italia", "portugal", "polonia", "rumania", "bulgaria", "turquia", "rusia", "ucrania", "grecia",
     "reino unido", "irlanda", "austria", "belgica", "paises bajos", "holanda", "suecia", "dinamarca", "finlandia", "noruega", "suiza",
     "croacia", "eslovenia", "eslovaquia", "hungria", "republica checa", "moldavia", "georgia", "letonia", "lituania", "estonia", "chipre", "malta"];
-  const TIPOS = [[/sentencia|jurisprudencia|tribunal|fallo|condena/, "DECISIÓN"], [/\bley\b|leyes|norma|tratado|convenio|directiva|decreto/, "NORMA"], [/informe|recomendacion|observacion/, "INFORME"]];
+  const TIPOS = [[/sentencia|jurisprudencia|tribunal|fallo|condena/, "DECISIÓN"], [/\bley\b|leyes|legisla|norma|tratado|convenio|directiva|decreto|obliga/, "NORMA"], [/informe|recomendacion|observacion/, "INFORME"]];
+
+  /* Preguntas sobre quién es quién: se enlaza la página Instituciones */
+  const INSTITUCIONES = [
+    [/consejo de europa|grevio|tedh|estrasburgo|tribunal europeo de derechos humanos/, "consejo-europa", "Consejo de Europa"],
+    [/union europea|\bue\b|tjue|directiva|reglamento europeo|comision europea|parlamento europeo/, "union-europea", "Unión Europea"],
+    [/\bonu\b|naciones unidas|cedaw|informe sombra|onu mujeres|relatora/, "onu", "Naciones Unidas"],
+  ];
+  const PREG_INST = /quien (protege|vigila|supervisa|controla|hace)|instituci|competencia|\bobliga|vinculante|incumpl|sancion|multa|que es (la |el )?(onu|naciones unidas|union europea|consejo de europa|cedaw|grevio|tedh|comite cedaw)|para que sirve|informe sombra|como (puedo|puede una mujer) (acudir|denunciar|reclamar)|rango|jerarquia|que pesa mas/;
+  function instituciones(pregunta) {
+    const p = plano(pregunta);
+    if (!PREG_INST.test(p)) return null;
+    const m = INSTITUCIONES.find(([rx]) => rx.test(p));
+    return m ? { url: `/instituciones/#${m[1]}`, nombre: m[2] } : { url: "/instituciones/", nombre: null };
+  }
 
   let datos = null;
   async function cargar() {
@@ -88,10 +103,19 @@
       if (q.tipo && (d.b === q.tipo || (q.tipo === "DECISIÓN" && /sentencia/i.test(d.t)))) s += 2;
       if (q.pais && d._t.includes(q.pais)) s += 6;
       if (q.pais && d.sec === "espana") s -= 3;
+      if (d.r) { /* primero la norma que obliga */
+        s += Math.max(0, 3.5 - d.r);
+        if (q.tipo === "NORMA" && d.b === "NORMA") s += 4;
+        if (d.rs < 0 && s >= 6) s += 12;
+      }
       if (s >= 3) res.push([s, d]);
     }
     res.sort((a, b) => b[0] - a[0] || (b[1].f || "").localeCompare(a[1].f || ""));
-    return { q, docs: res.slice(0, MAX).map((x) => x[1]), total: res.length };
+    const top = res.slice(0, MAX).map((x) => x[1]);
+    const ORD = { espana: 0, europa: 1, internacional: 2, analisis: 3 };
+    const casa = (d) => (q.ambito && d.sec === q.ambito ? 0 : 1);
+    top.sort((a, b) => casa(a) - casa(b) || (a.r || 9) - (b.r || 9) || (a.rs || 0) - (b.rs || 0) || ORD[a.sec] - ORD[b.sec]);
+    return { q, docs: top, total: res.length };
   }
 
   /* ---------- interfaz ---------- */
@@ -128,6 +152,7 @@
 .ib-pie form{display:flex;gap:8px}
 .ib-pie input{flex:1;font:inherit;padding:10px 12px;border:1px solid #ddd6e4;border-radius:12px}
 .ib-pie button{font:inherit;font-weight:700;background:#4a2770;color:#fff;border:0;border-radius:12px;padding:0 16px;cursor:pointer}
+.ib-inst{background:#f3edf8;border-radius:10px;padding:8px 10px}.ib-inst a{color:#4a2770;font-weight:700}
 .ib-aviso{margin:6px 2px 0;color:#5b5166;font-size:12.5px}
 @media(max-width:760px){.ib-boton img{width:96px}.ib-bocadillo{right:78px;font-size:13px}.ib-boton.abierto{display:none}}
 `;
@@ -168,7 +193,7 @@
     const saludo = el("div", "ib-m ella");
     saludo.append(el("p", null, "Hola. Puedo ayudarte a encontrar leyes, sentencias, convenios y publicaciones de mujeres juristas."));
     const ej = el("div", "ib-ej");
-    ["¿Dónde puedo consultar el Convenio de Estambul?", "¿Qué sentencias existen sobre acoso laboral?", "¿Qué dice la legislación sobre violencia económica?"]
+    ["¿Dónde puedo consultar el Convenio de Estambul?", "¿Qué sentencias existen sobre acoso laboral?", "¿Qué dice la legislación sobre violencia económica?", "¿Quién vigila que España cumpla la CEDAW?"]
       .forEach((t) => { const b = el("button", null, t); b.type = "button"; b.onclick = () => preguntar(t); ej.append(b); });
     saludo.append(ej); msgs.append(saludo);
 
@@ -186,7 +211,7 @@
       const corto = d.t.length > 170 ? d.t.slice(0, 167).replace(/\s+\S*$/, "") + "…" : d.t;
       a.title = d.t;
       a.append(el("span", "ib-num", String(i + 1)), document.createTextNode(corto));
-      li.append(a, el("small", null, [d.secn, d.o, d.f].filter(Boolean).join(" · ")));
+      li.append(a, el("small", null, [d.secn, d.rl, d.o, d.f].filter(Boolean).join(" · ")));
       ul.append(li);
     });
     return ul;
@@ -220,7 +245,7 @@
     try {
       const r = await fetch(SERVIDOR, {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
-        body: JSON.stringify({ pregunta, documentos: docs.map((d, i) => ({ n: i + 1, titulo: d.t, organismo: d.o, fecha: d.f, tipo: d.b, seccion: d.secn, temas: d.m, resumen: d.x || "" })) }),
+        body: JSON.stringify({ pregunta, documentos: docs.map((d, i) => ({ n: i + 1, titulo: d.t, organismo: d.o, fecha: d.f, tipo: d.b, seccion: d.secn, temas: d.m, resumen: (d.rl ? `Rango: ${d.rl}. ` : "") + (d.x || "") })) }),
       });
       if (!r.ok) return null;
       const j = await r.json();
@@ -239,6 +264,13 @@
     caja.replaceChildren();
     if (ia) ia.split(/\n{2,}/).forEach((par) => caja.append(textoConCitas(par, r.docs.length)));
     else respuestaLocal(r).forEach((par) => caja.append(el("p", null, par)));
+    const inst = instituciones(texto);
+    if (inst) {
+      const pi = el("p", "ib-inst");
+      pi.append(document.createTextNode(inst.nombre ? `Para saber qué es ${inst.nombre === "Naciones Unidas" ? "" : "la "}${inst.nombre}, qué competencias tiene y si lo que dice obliga a España, mira su ficha en ` : "Para saber qué hace cada institución, qué competencias tiene y si lo que dice obliga a España, mira "));
+      const a = el("a", null, "Instituciones"); a.href = inst.url; pi.append(a, document.createTextNode("."));
+      caja.append(pi);
+    }
     if (r.docs.length) caja.append(fichas(r.docs));
     msgs.scrollTop = yo.offsetTop - 10;
   }
