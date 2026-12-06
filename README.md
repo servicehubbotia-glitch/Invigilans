@@ -6,7 +6,7 @@ El derecho ayuda a quienes vigilan, no a quienes duermen.
 Biblioteca de textos jurídicos sobre los derechos de las mujeres. Cada documento tiene una ficha con sus datos y el enlace a la fuente oficial.
 
 - `espana/`: 976 documentos españoles, estatales y autonómicos.
-- `europa/`: 745 documentos del Consejo de Europa y de la Unión Europea.
+- `europa/`: 1301 documentos del Consejo de Europa y de la Unión Europea.
 - `internacional/`: 2083 documentos internacionales.
 - `novedades/`: lo que publica cada día el BOE sobre los derechos de las mujeres.
 
