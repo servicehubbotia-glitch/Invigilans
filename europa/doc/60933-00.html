@@ -5,28 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Asunto Cole c. Reino Unido — Invigilans</title>
 <meta name="description" content="Tribunal Europeo de Derechos Humanos. Asunto Cole c. Reino Unido">
-<style>:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#17121d);--paper:light-dark(#ffffff,#221b2b);--ink:light-dark(#1d1724,#f1ecf6);--soft:light-dark(#5b5166,#c4b9cf);--vio:light-dark(#4a2770,#c9a8ef);--vioBg:light-dark(#4a2770,#2e1f45);--line:light-dark(#ddd6e4,#3b3048)}
+<style>:root{color-scheme:light;--bg:#f7f5f1;--paper:#ffffff;--ink:#1d1724;--soft:#5b5166;--vio:#4a2770;--vioBg:#4a2770;--line:#ddd6e4;--acc:#4a2770}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
 h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
 a{color:var(--vio)}
 :focus-visible{outline:3px solid var(--vio);outline-offset:3px}
-.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
-.top{background:var(--vioBg);color:#fff;padding:22px 0}
-.top a{color:#fff}
-.top .migas{font-size:16px;margin-bottom:8px;color:#e9ddf7}
-.top h1{font-size:clamp(26px,4.5vw,40px)}
-.top p{margin:8px 0 0;color:#e9ddf7}
-main{padding:26px 0 40px}
-.ficha{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.wrap{max-width:1720px;margin:0 auto;padding:0 max(2.5vw,16px)}
+.barra{border-bottom:3px solid var(--acc);background:var(--paper)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.marca{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:26px;color:var(--ink);text-decoration:none}
+.marca span{color:var(--vio)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;font-size:16px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:700}
+.menu a:hover{color:var(--vio);text-decoration:underline}
+.top{padding:30px 0 22px}
+.top .migas{font-size:15px;margin-bottom:8px;color:var(--soft)}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{margin:8px 0 0;color:var(--soft);max-width:760px}
+main{padding:8px 0 48px}
+.ficha{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:960px}
 .ficha dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 18px;margin:0}
 .ficha dt{color:var(--soft);font-weight:700}
 .ficha dd{margin:0;overflow-wrap:anywhere}
 .bloque{display:inline-block;border:2px solid var(--vio);color:var(--vio);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
-.oficial{display:inline-block;margin-top:20px;background:var(--vio);color:var(--paper);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
-.resumen{margin-top:22px}
+.oficial{display:inline-block;margin-top:20px;background:var(--vio);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.resumen{margin-top:22px;max-width:960px}
 .resumen h2{font-size:22px;margin-bottom:6px}
-.aviso{margin-top:22px;padding:14px 16px;border-left:4px solid var(--vio);background:var(--paper);color:var(--soft);font-size:16px}
+.aviso{margin-top:22px;padding:14px 16px;border-left:4px solid var(--vio);background:var(--paper);color:var(--soft);font-size:16px;max-width:960px}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .filtros input,.filtros select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .filtros input{flex:1 1 260px}
@@ -35,10 +41,15 @@ main{padding:26px 0 40px}
 .lista li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
 .lista a{font-weight:700;text-decoration:none}
 .lista .meta{color:var(--soft);font-size:15px}
+.pie{border-top:3px solid var(--acc);padding:18px 0;color:var(--soft);font-size:15px}
 @media(max-width:560px){.ficha dl{grid-template-columns:1fr}.ficha dt{margin-top:6px}}
 </style>
 </head>
 <body>
+<nav class="barra" aria-label="Secciones"><div class="wrap">
+<a class="marca" href="/">Invigil<span>ans</span></a>
+<div class="menu"><a href="/espana/">España</a><a href="/europa/">Europa</a><a href="/internacional/">Internacional</a><a href="/analisis/">Análisis</a><a href="/novedades/">Novedades</a></div>
+</div></nav>
 <header class="top"><div class="wrap">
 <div class="migas"><a href="../../">Biblioteca</a> › <a href="../">Europa</a></div>
 <h1>Asunto Cole c. Reino Unido</h1><p>Tribunal Europeo de Derechos Humanos · 2006-05-23</p>
@@ -47,5 +58,6 @@ main{padding:26px 0 40px}
 <article class="ficha"><dl><dt>Organismo</dt><dd>Tribunal Europeo de Derechos Humanos</dd><dt>Signatura</dt><dd>60933/00</dd><dt>Fecha</dt><dd>2006-05-23</dd><dt>Tipo</dt><dd>Sentencia</dd><dt>Bloque</dt><dd><span class="bloque">DECISIÓN</span></dd><dt>Idioma</dt><dd>No hay versión oficial en español: el texto oficial está en inglés o francés.</dd><dt>Pertinencia</dt><dd>GÉNERO</dd><dt>Motivo</dt><dd>El Tribunal archivó por acuerdo amistoso la demanda de un viudo al que se denegaron el pago de viudedad y la prestación reservada a las madres viudas.</dd><dt>Ámbito</dt><dd>Consejo de Europa</dd><dt>Vía de reclamación</dt><dd>Demanda individual ante el TEDH</dd></dl><a class="oficial" href="https://hudoc.echr.coe.int/eng?i=001-75450" rel="noopener">Leer el texto oficial</a></article>
 <p class="aviso">Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.</p>
 </div></main>
+<footer class="pie"><div class="wrap"><i lang="la">Vigilantibus, non dormientibus, iura subveniunt.</i> · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos.</div></footer>
 </body>
 </html>
