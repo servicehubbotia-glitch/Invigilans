@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asociaciones — Invigilans</title>
+<meta name="description" content="Asociaciones y entidades que acompañan a las mujeres en España: violencia económica, mujeres mayores, rurales, migrantes y con discapacidad.">
+<style>:root{color-scheme:light;--bg:#f7f5f1;--paper:#ffffff;--ink:#1d1724;--soft:#5b5166;--vio:#4a2770;--vioBg:#4a2770;--line:#ddd6e4;--acc:#4a2770}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--vio)}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.wrap{max-width:1720px;margin:0 auto;padding:0 max(2.5vw,16px)}
+.barra{border-bottom:3px solid var(--acc);background:var(--paper)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.marca{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:26px;color:var(--ink);text-decoration:none}
+.marca span{color:var(--vio)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;font-size:16px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:700}
+.menu a:hover{color:var(--vio);text-decoration:underline}
+.top{padding:30px 0 22px}
+.top .migas{font-size:15px;margin-bottom:8px;color:var(--soft)}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{margin:8px 0 0;color:var(--soft);max-width:760px}
+main{padding:8px 0 48px}
+.ficha{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:960px}
+.ficha dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 18px;margin:0}
+.ficha dt{color:var(--soft);font-weight:700}
+.ficha dd{margin:0;overflow-wrap:anywhere}
+.bloque{display:inline-block;border:2px solid var(--vio);color:var(--vio);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.oficial{display:inline-block;margin-top:20px;background:var(--vio);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.resumen{margin-top:22px;max-width:960px}
+.resumen h2{font-size:22px;margin-bottom:6px}
+.aviso{margin-top:22px;padding:14px 16px;border-left:4px solid var(--vio);background:var(--paper);color:var(--soft);font-size:16px;max-width:960px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filtros input,.filtros select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.filtros input{flex:1 1 260px}
+.cuenta{color:var(--soft);margin:4px 0 14px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.lista a{font-weight:700;text-decoration:none}
+.lista .meta{color:var(--soft);font-size:15px}
+.pie{border-top:3px solid var(--acc);padding:18px 0;color:var(--soft);font-size:15px}
+@media(max-width:560px){.ficha dl{grid-template-columns:1fr}.ficha dt{margin-top:6px}}
+
+.portada{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:56px;margin-top:18px;padding-top:26px;border-top:1px solid var(--line)}
+@media(max-width:760px){.portada{grid-template-columns:1fr}}
+.bloque-tit{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 6px}
+.bloque-tit h2{font-size:26px}
+.bloque-tit a{font-size:16px}
+.nov{list-style:none;margin:0;padding:0}
+.nov li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dia{border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:center;padding:6px 0;height:max-content}
+.dia b{display:block;font-size:22px;line-height:1.1}
+.dia span{font-size:13px;text-transform:uppercase;color:var(--soft)}
+.nov a.tit{font-weight:700;text-decoration:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nov a.tit:hover{color:var(--vio);text-decoration:underline}
+.nov .meta{color:var(--soft);font-size:15px;margin-top:4px}
+.chip{display:inline-block;border:1px solid var(--vio);color:var(--vio);border-radius:999px;padding:1px 10px;font-size:14px;margin:4px 6px 0 0;text-decoration:none}
+.vacio{color:var(--soft);padding:14px 0}
+.secciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:34px 0 10px}
+.secciones a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.secciones a:hover{border-color:var(--vio)}
+.secciones b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--vio);display:block}
+.secciones span{color:var(--soft);font-size:15px}
+.temas{margin:24px 0}
+.temas h2{font-size:26px;margin-bottom:8px}
+.buscador{display:flex;gap:10px;margin:22px 0 0}
+.buscador input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.buscador{max-width:760px}
+.buscador button{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:var(--vio);color:#fff;cursor:pointer}
+.nov2{list-style:none;margin:0;padding:0}
+.nov2 li{padding:14px 0;border-bottom:1px solid var(--line)}
+.nov2 a.tit{font-weight:700;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nov2 a.tit:hover{color:var(--vio);text-decoration:underline}
+.nov2 .meta{color:var(--soft);font-size:15px;margin-top:3px}
+.heroe{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.heroe-txt{flex:1}
+.heroe-img{width:min(300px,24vw);height:auto;flex:none}
+@media(max-width:760px){.heroe-img{display:none}}
+.lema{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--vio);margin:0 0 2px}
+#res{margin-top:18px}
+.fuente{color:var(--soft);font-size:14px;margin-top:8px}
+.nov a.tit{-webkit-line-clamp:unset}</style>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.chips a{border:2px solid var(--vio);border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none;font-size:16px}
+.grupo{max-width:1200px;margin:0 0 36px;scroll-margin-top:16px}
+.grupo h2{font-size:28px;margin-bottom:4px}
+.gdesc{color:var(--soft);margin:0 0 14px}
+.ents{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.ent{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ent .nom{font-weight:700;text-decoration:none;font-size:18px}
+.ent .nom:hover{text-decoration:underline}
+.ent p{margin:6px 0 0;font-size:16px}
+.dat{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:15px;color:var(--soft)}
+.amb{font-weight:700;color:var(--vio)}
+.nota{max-width:1200px;padding:16px 18px;border-left:4px solid var(--vio);background:var(--paper);border-radius:0 12px 12px 0;margin:6px 0 30px}
+</style>
+</head>
+<body>
+<nav class="barra" aria-label="Secciones"><div class="wrap">
+<a class="marca" href="/">Invigil<span>ans</span></a>
+<div class="menu"><a href="/instituciones/">Instituciones</a><a href="/asociaciones/">Asociaciones</a><a href="/espana/">España</a><a href="/europa/">Europa</a><a href="/internacional/">Internacional</a><a href="/analisis/">Análisis</a><a href="/novedades/">Novedades</a></div>
+</div></nav>
+<header class="top"><div class="wrap">
+<div class="migas"><a href="/">Invigilans</a></div>
+<h1>Asociaciones y entidades de apoyo</h1>
+<p>Las leyes las hacen las instituciones, pero quienes acompañan a las mujeres en el día a día son, muchas veces, las asociaciones. Aquí tienes las que recoge la Asociación de Mujeres Juristas Themis en su <a href="/analisis/doc/themis-2026-violencia-economica-contra-las-mujeres-guia-practica-para-mujeres-y-.html">guía sobre violencia económica (2026)</a>, ordenadas por tema.</p>
+<nav class="chips" aria-label="Temas"><a href="#economica">Violencia económica</a><a href="#mayores">Mujeres mayores</a><a href="#rurales">Mujeres rurales</a><a href="#migrantes">Mujeres migrantes</a><a href="#discapacidad">Mujeres con discapacidad</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="nota">Pedir apoyo no obliga a denunciar ni a tomar decisiones inmediatas. Si no sabes por dónde empezar, el <b>016</b> es gratuito, confidencial y atiende las 24 horas; también por WhatsApp (600 000 016). Para saber qué institución hace qué, mira <a href="/instituciones/">Instituciones</a>.</p>
+<section class="grupo" id="economica"><h2>Violencia económica</h2><p class="gdesc">Entidades especializadas en prevenir la violencia económica y en acompañar a las mujeres que la sufren.</p><ul class="ents"><li class="ent"><a class="nom" href="https://mujeresjuristasthemis.org" rel="noopener" target="_blank">Asociación de Mujeres Juristas Themis</a><p>Orientación y asesoramiento jurídico especializado y gratuito en violencia económica, violencia de género y derechos de las mujeres</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915219264">915 219 264</a></span><a href="https://mujeresjuristasthemis.org" rel="noopener" target="_blank">mujeresjuristasthemis.org</a></div></li><li class="ent"><a class="nom" href="https://fundacionmujeres.es" rel="noopener" target="_blank">Fundación Mujeres</a><p>Recuperación integral, empleo y autonomía económica</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915912420">915 912 420</a></span><a href="https://fundacionmujeres.es" rel="noopener" target="_blank">fundacionmujeres.es</a></div></li><li class="ent"><a class="nom" href="https://fmujeresprogresistas.org" rel="noopener" target="_blank">Federación de Mujeres Progresistas</a><p>Autonomía económica, economía feminista, orientación laboral y educación financiera</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915390238">915 390 238</a></span><a href="https://fmujeresprogresistas.org" rel="noopener" target="_blank">fmujeresprogresistas.org</a></div></li><li class="ent"><a class="nom" href="https://fundacioncermimujeres.es" rel="noopener" target="_blank">Fundación CERMI Mujeres</a><p>Atención especializada a mujeres con discapacidad</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915907351">915 907 351</a></span><a href="https://fundacioncermimujeres.es" rel="noopener" target="_blank">fundacioncermimujeres.es</a></div></li><li class="ent"><a class="nom" href="https://isadoraduncan.es/" rel="noopener" target="_blank">Fundación Isadora Duncan</a><p>Prevención de la violencia económica; asesoramiento jurídico, psicológico y social; orientación económica y financiera; formación para profesionales</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34987261449">987 261 449</a></span><a href="https://isadoraduncan.es/" rel="noopener" target="_blank">isadoraduncan.es</a></div></li><li class="ent"><a class="nom" href="https://nantiklum.org" rel="noopener" target="_blank">Fundación Nantik Lum</a><p>Inclusión financiera y formación sobre violencia económica</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34910755714">910 755 714</a></span><a href="https://nantiklum.org" rel="noopener" target="_blank">nantiklum.org</a></div></li><li class="ent"><a class="nom" href="https://asufin.com" rel="noopener" target="_blank">Asociación ASUFIN</a><p>Orientación jurídica, financiera y social para la protección de las personas usuarias</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34914836102">914 836 102</a></span><a href="https://asufin.com" rel="noopener" target="_blank">asufin.com</a></div></li><li class="ent"><a class="nom" href="https://ecosfron.org" rel="noopener" target="_blank">Economistas sin Fronteras</a><p>Economía feminista y educación financiera con enfoque social</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915497279">915 497 279</a></span><a href="https://ecosfron.org" rel="noopener" target="_blank">ecosfron.org</a></div></li><li class="ent"><a class="nom" href="https://asociacioncgc.es" rel="noopener" target="_blank">Asociación de Mujeres Separadas y Divorciadas Carmen García Castellón</a><p>Orientación jurídica especializada en violencia económica, separación y divorcio</p><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915704428">915 704 428</a> · <a href="tel:+34646620712">646 620 712</a></span><a href="https://asociacioncgc.es" rel="noopener" target="_blank">asociacioncgc.es</a></div></li><li class="ent"><a class="nom" href="https://alanna.org" rel="noopener" target="_blank">Asociación Alanna</a><p>Inserción laboral y acompañamiento integral</p><div class="dat"><span class="amb">Comunitat Valenciana</span><span><a href="tel:+34963393877">963 393 877</a></span><a href="https://alanna.org" rel="noopener" target="_blank">alanna.org</a></div></li><li class="ent"><a class="nom" href="https://asociacionportimujer.org" rel="noopener" target="_blank">Asociación Por Ti Mujer</a><p>Atención especializada a mujeres migrantes</p><div class="dat"><span class="amb">Comunitat Valenciana</span><span><a href="tel:+34963476774">963 476 774</a></span><a href="https://asociacionportimujer.org" rel="noopener" target="_blank">asociacionportimujer.org</a></div></li><li class="ent"><a class="nom" href="https://violant.org" rel="noopener" target="_blank">Asociación Violant</a><p>Economía feminista, emprendimiento y prevención de la violencia económica</p><div class="dat"><span class="amb">Cataluña</span><span><a href="tel:+34603170200">603 170 200</a></span><a href="https://violant.org" rel="noopener" target="_blank">violant.org</a></div></li><li class="ent"><a class="nom" href="https://aicec-adicae.es" rel="noopener" target="_blank">Asociación AICEC-ADICAE</a><p>Acompañamiento y orientación a personas consumidoras financieras</p><div class="dat"><span class="amb">Cataluña</span><span><a href="tel:+34933425044">933 425 044</a></span><a href="https://aicec-adicae.es" rel="noopener" target="_blank">aicec-adicae.es</a></div></li><li class="ent"><a class="nom" href="https://adecuadas.es" rel="noopener" target="_blank">Asociación ADECUADAS</a><p>Orientación social a cuidadoras y prevención de la violencia económica</p><div class="dat"><span class="amb">Andalucía</span><span><a href="tel:+34623282333">623 282 333</a></span><a href="https://adecuadas.es" rel="noopener" target="_blank">adecuadas.es</a></div></li></ul></section><section class="grupo" id="mayores"><h2>Mujeres mayores</h2><p class="gdesc">Entidades que trabajan con mujeres mayores o en situación de vulnerabilidad económica y social.</p><ul class="ents"><li class="ent"><a class="nom" href="https://ceoma.org/" rel="noopener" target="_blank">CEOMA (Confederación Española de Organizaciones de Mayores)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915572556">915 572 556</a></span><a href="https://ceoma.org/" rel="noopener" target="_blank">ceoma.org</a></div></li><li class="ent"><a class="nom" href="https://www.helpage.es/" rel="noopener" target="_blank">HelpAge España</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915766366">915 766 366</a> · <a href="tel:+34654617334">654 617 334</a></span><a href="https://www.helpage.es/" rel="noopener" target="_blank">helpage.es</a></div></li></ul></section><section class="grupo" id="rurales"><h2>Mujeres rurales</h2><p class="gdesc">Asociaciones de mujeres del medio rural.</p><ul class="ents"><li class="ent"><a class="nom" href="https://www.afammer.es/" rel="noopener" target="_blank">AFAMMER (Asociación de Familias y Mujeres del Medio Rural)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34926232798">926 232 798</a></span><a href="https://www.afammer.es/" rel="noopener" target="_blank">afammer.es</a></div></li><li class="ent"><a class="nom" href="https://www.fademur.es/" rel="noopener" target="_blank">FADEMUR (Federación de Asociaciones de Mujeres Rurales)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915985698">915 985 698</a></span><a href="https://www.fademur.es/" rel="noopener" target="_blank">fademur.es</a></div></li><li class="ent"><a class="nom" href="https://www.ceres.org.es/" rel="noopener" target="_blank">CERES, Confederación de Asociaciones de Mujeres del Mundo Rural</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915346391">915 346 391</a></span><a href="https://www.ceres.org.es/" rel="noopener" target="_blank">ceres.org.es</a></div></li><li class="ent"><a class="nom" href="https://amfar.com/" rel="noopener" target="_blank">AMFAR (Federación de Mujeres y Familias del Ámbito Rural)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34926273226">926 273 226</a></span><a href="https://amfar.com/" rel="noopener" target="_blank">amfar.com</a></div></li><li class="ent"><a class="nom" href="https://www.agro-alimentarias.coop/igualdad" rel="noopener" target="_blank">AMCAE (Asociación de Mujeres de Cooperativas Agroalimentarias de España)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915351035">915 351 035</a></span><a href="https://www.agro-alimentarias.coop/igualdad" rel="noopener" target="_blank">agro-alimentarias.coop/igualdad</a></div></li></ul></section><section class="grupo" id="migrantes"><h2>Mujeres migrantes</h2><p class="gdesc">Recursos que trabajan de forma específica con mujeres migrantes. Ninguna mujer pierde sus derechos por ser migrante.</p><ul class="ents"><li class="ent"><a class="nom" href="https://www.cear.es/" rel="noopener" target="_blank">CEAR (Comisión Española de Ayuda al Refugiado)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915980535">915 980 535</a></span><a href="https://www.cear.es/" rel="noopener" target="_blank">cear.es</a></div></li><li class="ent"><a class="nom" href="https://cepaim.org/" rel="noopener" target="_blank">Fundación CEPAIM</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915483165">915 483 165</a></span><a href="https://cepaim.org/" rel="noopener" target="_blank">cepaim.org</a></div></li><li class="ent"><a class="nom" href="https://www.accem.es/" rel="noopener" target="_blank">ACCEM</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915312312">915 312 312</a></span><a href="https://www.accem.es/" rel="noopener" target="_blank">accem.es</a></div></li><li class="ent"><a class="nom" href="https://www.ruminahui.org/" rel="noopener" target="_blank">Asociación Rumiñahui</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915308735">915 308 735</a></span><a href="https://www.ruminahui.org/" rel="noopener" target="_blank">ruminahui.org</a></div></li><li class="ent"><a class="nom" href="https://mujeresmigrantesyvg.amo.org.es/" rel="noopener" target="_blank">Asociación Mujeres Opañel</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34914729540">914 729 540</a> · <a href="tel:+34926270087">926 270 087</a></span><a href="https://mujeresmigrantesyvg.amo.org.es/" rel="noopener" target="_blank">mujeresmigrantesyvg.amo.org.es</a></div></li><li class="ent"><a class="nom" href="https://redormiga.org/" rel="noopener" target="_blank">Fundación Isadora Duncan · Punto de Apoyo Integral a Mujeres Migrantes</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34987261449">987 261 449</a></span><a href="https://redormiga.org/" rel="noopener" target="_blank">redormiga.org</a></div></li><li class="ent"><a class="nom" href="https://mhumana.org/" rel="noopener" target="_blank">Asociación Movilidad Humana</a><div class="dat"><span class="amb">Galicia</span><span><a href="tel:+34881932069">881 932 069</a> · <a href="tel:+34698130998">698 130 998</a></span><a href="https://mhumana.org/" rel="noopener" target="_blank">mhumana.org</a></div></li></ul></section><section class="grupo" id="discapacidad"><h2>Mujeres con discapacidad</h2><p class="gdesc">Entidades especializadas en mujeres con discapacidad.</p><ul class="ents"><li class="ent"><a class="nom" href="https://fundacioncermimujeres.es/" rel="noopener" target="_blank">Fundación CERMI Mujeres</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915907351">915 907 351</a></span><a href="https://fundacioncermimujeres.es/" rel="noopener" target="_blank">fundacioncermimujeres.es</a></div></li><li class="ent"><a class="nom" href="https://www.cemudis.org/" rel="noopener" target="_blank">CEMUDIS (Confederación Estatal de Mujeres con Discapacidad)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34647588186">647 58 81 86</a> · <a href="tel:+34722793827">722 79 38 27</a></span><a href="https://www.cemudis.org/" rel="noopener" target="_blank">cemudis.org</a></div></li><li class="ent"><a class="nom" href="https://www.cocemfe.es/" rel="noopener" target="_blank">COCEMFE</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34917443600">917 443 600</a></span><a href="https://www.cocemfe.es/" rel="noopener" target="_blank">cocemfe.es</a></div></li><li class="ent"><a class="nom" href="https://www.fundaciononce.es/" rel="noopener" target="_blank">Fundación ONCE</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915068888">915 068 888</a> · <a href="tel:+34915068918">915 068 918</a></span><a href="https://www.fundaciononce.es/" rel="noopener" target="_blank">fundaciononce.es</a></div></li><li class="ent"><a class="nom" href="https://www.plenainclusion.org/" rel="noopener" target="_blank">Plena inclusión España</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34917245790">917 245 790</a></span><a href="https://www.plenainclusion.org/" rel="noopener" target="_blank">plenainclusion.org</a></div></li><li class="ent"><a class="nom" href="https://consaludmental.org/" rel="noopener" target="_blank">Confederación Salud Mental España</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34915079248">915 079 248</a></span><a href="https://consaludmental.org/" rel="noopener" target="_blank">consaludmental.org</a></div></li><li class="ent"><a class="nom" href="https://discaviogen.es/" rel="noopener" target="_blank">Disca-Viogen (ASPAYM Castilla y León)</a><div class="dat"><span class="amb">Estatal</span><span><a href="tel:+34987463718">987 463 718</a></span><a href="https://discaviogen.es/" rel="noopener" target="_blank">discaviogen.es</a></div></li></ul></section>
+<p class="aviso">Datos de la guía de Themis, actualizada en octubre de 2026. Los servicios, teléfonos y webs pueden cambiar: consulta siempre la web de cada entidad. Invigilans enlaza a estas entidades para que se puedan encontrar; no habla en su nombre.</p>
+</div></main>
+<footer class="pie"><div class="wrap"><i lang="la">Vigilantibus, non dormientibus, iura subveniunt.</i> · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos.</div></footer>
+<script src="/bibliotecaria/bibliotecaria.js" defer></script>
+</body>
+</html>
