@@ -1,6 +1,32 @@
 {
- "actualizado": "2026-12-08",
+ "actualizado": "2026-12-09",
  "novedades": [
+  {
+   "id": "BOE-A-2026-25923",
+   "fecha": "2026-12-09",
+   "fuente": "BOE",
+   "tipo": "Otra disposición",
+   "organismo": "Ministerio De Igualdad",
+   "titulo": "Resolución de 19 de octubre de 2026, de la Presidencia de la Autoridad Independiente para la Igualdad de Trato y la No Discriminación, A.A.I., sobre delegación de competencias.",
+   "temas": [
+    "Igualdad y discriminación por sexo"
+   ],
+   "nivel": "otro",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25923"
+  },
+  {
+   "id": "BOE-A-2026-25896",
+   "fecha": "2026-12-09",
+   "fuente": "BOE",
+   "tipo": "Otra disposición",
+   "organismo": "Ministerio Del Interior",
+   "titulo": "Resolución de 1 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría de Estado de Seguridad y el Ayuntamiento de Almaraz, para la incorporación de los Cuerpos de Policía Locales al Sistema de Seguimiento Integral de los casos de Violencia de Género.",
+   "temas": [
+    "Violencia de género"
+   ],
+   "nivel": "convenio",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25896"
+  },
   {
    "id": "BOE-A-2026-25821",
    "fecha": "2026-12-08",
