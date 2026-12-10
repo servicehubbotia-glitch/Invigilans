@@ -29,19 +29,27 @@
 <p class="vacio" id="cargando" role="status" data-t="comun.cargando"></p>
 <div id="contenido" hidden>
 
-<section class="bloque" aria-labelledby="h-proximas">
-<div class="bloque-tit"><h2 id="h-proximas" data-t="agenda.proximasTitulo"></h2></div>
-<p id="proximas-intro"></p>
-<ul class="citas" id="proximas-lista"></ul>
-<p class="mas-abajo"><button type="button" class="boton-sec" id="proximas-mas" aria-controls="proximas-lista" hidden></button></p>
-</section>
-
 <section class="bloque" aria-labelledby="h-toda">
 <div class="bloque-tit"><h2 id="h-toda" data-t="agenda.todaTitulo"></h2></div>
 
+<div class="herramientas" id="herramientas">
+<div class="grupo vistas" role="group" aria-label="Vista" data-t-attrs="aria-label=vista.grupo">
+<button type="button" class="boton-sec" id="ver-calendario" aria-pressed="true" data-t="vista.calendario"></button>
+<button type="button" class="boton-sec" id="ver-lista" aria-pressed="false" data-t="vista.lista"></button>
+</div>
+<div class="grupo" id="descargas">
+<span class="rotulo" id="rotulo-descargas" data-t="descargas.etiqueta"></span>
+<button type="button" class="boton-sec" id="bajar-ics" aria-describedby="rotulo-descargas" data-t="descargas.ics"></button>
+<button type="button" class="boton-sec" id="bajar-csv" aria-describedby="rotulo-descargas" data-t="descargas.csv"></button>
+</div>
+</div>
+
+<details class="filtros-plegable" id="filtros-plegable" open>
+<summary id="filtros-resumen"></summary>
 <form id="filtros">
 <fieldset class="filtros">
 <legend data-t="filtros.titulo"></legend>
+<div class="campo campo-ancho" id="f-q-caja" hidden><label for="f-q" data-t="filtros.buscar"></label><input type="search" id="f-q" autocomplete="off" data-t-attrs="placeholder=filtros.buscarAyuda"></div>
 <div class="filtros-fila">
 <div class="campo campo-mes"><label for="f-mes" data-t="filtros.mes"></label><select id="f-mes"></select></div>
 <div class="campo"><label for="f-comunidad" data-t="filtros.comunidad"></label><select id="f-comunidad"></select></div>
@@ -52,40 +60,43 @@
 <div class="campo-ancho" id="f-pasadas-caja"><label class="casilla"><input type="checkbox" id="f-pasadas"> <span data-t="filtros.pasadas"></span></label></div>
 </fieldset>
 </form>
-
-<div class="herramientas">
-<div class="grupo vistas" role="group" aria-label="Vista" data-t-attrs="aria-label=vista.grupo">
-<button type="button" class="boton-sec" id="ver-lista" aria-pressed="true" data-t="vista.lista"></button>
-<button type="button" class="boton-sec" id="ver-calendario" aria-pressed="false" data-t="vista.calendario"></button>
-</div>
-<div class="grupo">
-<span class="rotulo" id="rotulo-descargas" data-t="descargas.etiqueta"></span>
-<button type="button" class="boton-sec" id="bajar-ics" aria-describedby="rotulo-descargas" data-t="descargas.ics"></button>
-<button type="button" class="boton-sec" id="bajar-csv" aria-describedby="rotulo-descargas" data-t="descargas.csv"></button>
-</div>
-</div>
+<div id="descargas-movil"></div>
+</details>
 
 <p class="cuenta" id="cuenta" role="status"></p>
 
-<div id="vista-lista"></div>
+<div id="vista-lista" hidden></div>
 
-<div id="vista-calendario" hidden>
+<div id="vista-calendario">
 <div class="cal-nav">
-<button type="button" class="boton-sec" id="mes-ant" aria-label="Mes anterior" data-t-attrs="aria-label=calendario.anterior"><span aria-hidden="true">←</span> <span class="texto-largo" data-t="calendario.anterior"></span></button>
-<h3 id="cal-titulo" aria-live="polite"></h3>
-<button type="button" class="boton-sec" id="mes-sig" aria-label="Mes siguiente" data-t-attrs="aria-label=calendario.siguiente"><span class="texto-largo" data-t="calendario.siguiente"></span> <span aria-hidden="true">→</span></button>
+<button type="button" class="boton-sec" id="mes-ant"><span aria-hidden="true">←</span> <span class="texto-largo" id="mes-ant-texto"></span></button>
+<h3 id="cal-titulo" tabindex="-1" aria-live="polite"></h3>
+<button type="button" class="boton-sec" id="mes-sig"><span class="texto-largo" id="mes-sig-texto"></span> <span aria-hidden="true">→</span></button>
 </div>
+<div id="cal-sem" hidden>
+<p class="sem-aviso" id="sem-vacia" hidden><span data-t="calendario.sinCitasSemana"></span> <button type="button" class="boton-sec boton-chico" id="sem-saltar" hidden><span data-t="calendario.saltarSemana"></span> <span aria-hidden="true">→</span></button></p>
+<ol class="semana" id="cal-semana"></ol>
+</div>
+<div id="cal-mes">
 <table class="cal" id="cal-tabla" aria-labelledby="cal-titulo"></table>
 <p class="fuente" id="cal-ayuda" data-t="calendario.ayuda"></p>
-<section class="cal-panel" aria-labelledby="cal-panel-tit">
+<p class="vacio" id="cal-vacio" data-t="resultados.vacia" hidden></p>
+<section class="cal-panel" id="cal-panel" aria-labelledby="cal-panel-tit" hidden>
 <div class="cal-panel-cab">
 <h3 id="cal-panel-tit" tabindex="-1"></h3>
-<button type="button" class="boton-sec boton-chico" id="cal-ver-mes" data-t="calendario.verMes" hidden></button>
+<button type="button" class="boton-sec boton-chico" id="cal-cerrar" data-t="calendario.cerrarDia"></button>
 </div>
 <ul class="citas" id="cal-panel-lista"></ul>
-<p class="vacio" id="cal-panel-vacio" data-t="resultados.vacia" hidden></p>
 </section>
 </div>
+</div>
+</section>
+
+<section class="bloque" aria-labelledby="h-proximas">
+<div class="bloque-tit"><h2 id="h-proximas" data-t="agenda.proximasTitulo"></h2></div>
+<p id="proximas-intro"></p>
+<ul class="citas" id="proximas-lista"></ul>
+<p class="mas-abajo"><button type="button" class="boton-sec" id="proximas-mas" aria-controls="proximas-lista" hidden></button></p>
 </section>
 
 <section class="bloque" id="por-confirmar" aria-labelledby="h-confirmar" hidden>

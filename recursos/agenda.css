@@ -53,12 +53,15 @@ main{padding:8px 0 48px}
 .top .nota{font-size:15px;margin-top:8px}
 
 .bloque{margin-top:30px}
+#contenido > .bloque:first-child{margin-top:4px}
 .bloque-tit{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 6px}
 .bloque-tit h2{font-size:26px}
 .bloque > p{margin:8px 0;color:var(--soft)}
 .mas-abajo{margin-top:12px}
 
-.filtros{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.filtros-plegable{margin:10px 0 6px}
+.filtros-plegable > summary{display:none}
+.filtros{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px 14px;margin:0}
 .filtros-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px;align-items:end}
 .filtros legend{font-weight:700;padding:0 6px}
 .campo{display:flex;flex-direction:column;gap:4px}
@@ -69,7 +72,7 @@ main{padding:8px 0 48px}
 .casilla{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
 .casilla input{width:22px;height:22px;accent-color:var(--vio);flex:none}
 
-.herramientas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin:10px 0 4px}
+.herramientas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin:12px 0 4px}
 .grupo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .grupo .rotulo{font-size:15px;color:var(--soft);margin-right:4px}
 .vistas .boton-sec:first-of-type{border-radius:12px 0 0 12px}
@@ -93,46 +96,77 @@ main{padding:8px 0 48px}
 
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}
 .cal-nav h3{font-size:24px;text-align:center;flex:1}
+.cal-nav h3:focus{outline:none}
+.cal-nav h3:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+
+/* Calendario por meses (pantallas anchas) */
 .cal{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--paper)}
 .cal th{font-size:14px;text-transform:uppercase;color:var(--soft);padding:8px 2px;border:1px solid var(--line);background:var(--bg)}
-.cal td{border:1px solid var(--line);vertical-align:top;height:112px;padding:0}
+.cal td{border:1px solid var(--line);vertical-align:top;height:124px;padding:0}
 .cal td.fuera{background:var(--bg)}
 .cal td.hoy{box-shadow:inset 0 0 0 3px var(--vio)}
 .cal-num{display:block;font-weight:700;padding:6px 8px 0;color:var(--soft)}
 .cal-hoy{font-size:12px;text-transform:uppercase;color:var(--vio)}
-.cal-dia{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;height:100%;min-height:112px;text-align:left;font:inherit;border:0;background:var(--suave);color:var(--ink);cursor:pointer;padding:0 0 6px}
+.cal-dia{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;height:100%;min-height:124px;text-align:left;font:inherit;border:0;background:var(--suave);color:var(--ink);cursor:pointer;padding:0 0 8px}
 .cal-dia .cal-num{color:var(--vio)}
 .cal-dia:hover{background:#e2d5f1}
 .cal-dia[aria-pressed="true"]{background:var(--vio);color:#fff}
 .cal-dia[aria-pressed="true"] .cal-num,.cal-dia[aria-pressed="true"] .cal-hoy,.cal-dia[aria-pressed="true"] .cal-mas{color:#fff}
+.cal-dia[aria-pressed="true"] .cal-t{border-left-color:#fff}
 .cal-dia:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
 .cal-dia[aria-pressed="true"]:focus-visible{outline-color:#fff}
-.cal-cuenta{display:none}
-.cal-titulos{display:block;padding:2px 8px 0}
-.cal-t{display:block;font-size:13px;line-height:1.3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-mas{display:block;font-size:13px;font-weight:700;margin-top:3px;color:var(--vio)}
+.cal-titulos{display:block;padding:0 8px}
+/* Cada cita, en su propio bloque y con el título entero: la fila crece lo que haga falta. */
+.cal-t{display:block;font-size:13.5px;line-height:1.3;margin-top:7px;padding-left:7px;border-left:3px solid var(--vio);overflow-wrap:break-word;hyphens:auto}
+.cal-t b{font-weight:700}
+.cal-mas{display:block;font-size:13.5px;font-weight:700;margin-top:7px;color:var(--vio)}
 .cal-panel{margin-top:22px}
 .cal-panel-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .cal-panel-cab h3{font-size:22px;color:var(--vio)}
 .cal-panel-cab h3:focus{outline:none}
 .cal-panel-cab h3:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 
+/* Calendario por semanas (móvil): un día por fila, con los títulos enteros */
+.sem-aviso{margin:0 0 12px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.sem-aviso .boton-chico{margin-top:0}
+.semana{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.sem-dia{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:12px 12px 12px 10px;border-bottom:1px solid var(--line);border-left:5px solid transparent}
+.sem-dia:last-child{border-bottom:0}
+.sem-dia.con-citas{background:var(--suave);border-left-color:var(--vio)}
+.sem-dia.hoy{box-shadow:inset 0 0 0 3px var(--vio)}
+.sem-fecha{font:inherit;margin:0;text-align:center;line-height:1.15}
+.sem-fecha span span{display:block}
+.sem-sem,.sem-mes{font-size:13px;text-transform:uppercase;color:var(--soft)}
+.sem-num{font-size:24px;font-weight:700;color:var(--ink)}
+.sem-dia.con-citas .sem-num{color:var(--vio)}
+.sem-hoy{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--vio)}
+.sem-nada{margin:0;align-self:center;color:var(--soft);font-size:15px}
+.sem-citas{list-style:none;margin:0;padding:0;align-self:center}
+.cita-plegada{display:block;padding:0;border:0}
+.cita-plegada + .cita-plegada{margin-top:10px;padding-top:10px;border-top:1px solid #cdbfe0}
+.cita-det summary{cursor:pointer;min-height:44px;padding:2px 0}
+.cita-det .cita-tit{font-size:17px;line-height:1.3}
+.cita-det .cita-chips{display:block;margin-top:2px}
+.cita-hora{font-weight:700;margin-right:8px;font-size:15px}
+.cita-dentro{padding:8px 0 4px}
+.cita-dentro .cita-fecha{margin:0}
+.cita-nota{margin:8px 0 0;color:var(--soft);font-size:16px}
+
 @media(max-width:700px){
   body{font-size:17px}
   .cita{grid-template-columns:56px 1fr;gap:12px}
   .cita-datos div{grid-template-columns:1fr;gap:0}
   .cita-datos dt{margin-top:6px}
-  .cal th{font-size:12px;padding:6px 0}
-  .cal td{height:56px}
-  .cal-dia{min-height:56px;text-align:center;align-items:center;padding:0}
-  .cal-num{padding:4px 0 0;text-align:center}
-  .cal-hoy{display:block;font-size:10px;line-height:1}
-  .cal-titulos{display:none}
-  .cal-cuenta{display:inline-block;min-width:22px;font-size:13px;font-weight:700;line-height:20px;border-radius:999px;background:var(--vio);color:#fff;padding:0 6px}
-  .cal-dia[aria-pressed="true"] .cal-cuenta{background:#fff;color:var(--vio)}
   .cal-nav .boton-sec{padding:9px 12px}
   .cal-nav .texto-largo{display:none}
-  .cal-nav h3{font-size:20px}
+  .cal-nav h3{font-size:19px}
   .campo-mes{grid-column:1/-1}
   .herramientas{align-items:flex-start;flex-direction:column}
+  .filtros-plegable > summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;font-weight:700;color:var(--vio);background:var(--paper);border:2px solid var(--vio);border-radius:12px;cursor:pointer;list-style:none}
+  .filtros-plegable > summary::-webkit-details-marker{display:none}
+  .filtros-plegable > summary::before{content:"▸";font-size:18px}
+  .filtros-plegable[open] > summary::before{content:"▾"}
+  .filtros-plegable[open] > summary{margin-bottom:10px}
+  #descargas-movil{margin:12px 0 4px}
+  .cuenta{margin:8px 0 6px}
 }

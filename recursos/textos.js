@@ -71,6 +71,8 @@ window.INVIGILANS_TEXTOS = {
 
     filtros: {
       titulo: "Filtros",
+      resumenMovil: "Filtros y descargas",
+      activos: { uno: "1 filtro puesto", otros: "{n} filtros puestos" },
       mes: "Mes",
       todosMeses: "Todos los meses",
       anio: "Año",
@@ -117,13 +119,18 @@ window.INVIGILANS_TEXTOS = {
     calendario: {
       anterior: "Mes anterior",
       siguiente: "Mes siguiente",
+      semanaAnterior: "Semana anterior",
+      semanaSiguiente: "Semana siguiente",
+      semana: "Semana del {inicio} al {fin}",
+      sinCitasDia: "Sin citas",
+      sinCitasSemana: "No hay citas esta semana.",
+      saltarSemana: "Ir a la siguiente semana con citas",
       hoy: "hoy",
       diaCon: { uno: "{fecha}: 1 cita", otros: "{fecha}: {n} citas" },
       masCitas: "+{n} más",
-      citasDelMes: "Citas de {mes}",
       citasDelDia: "Citas del {fecha}",
-      verMes: "Ver todo el mes",
-      ayuda: "Elige un día marcado para ver solo sus citas."
+      cerrarDia: "Cerrar",
+      ayuda: "Pulsa un día marcado para ver sus citas con todos los datos."
     },
 
     fecha: {

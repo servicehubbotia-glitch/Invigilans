@@ -23,6 +23,10 @@ Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una
 
 La agenda se ve en `agenda.html` y el archivo de años anteriores en `agenda-archivo.html`. La portada enseña las cinco próximas citas.
 
+Al abrir `agenda.html` se ve el calendario, en el mes actual o, si no tiene citas, en el primero que las tenga. En pantallas anchas es una cuadrícula del mes con los títulos enteros; en el móvil y en pantallas estrechas (menos de 1000 píxeles de ancho) es una semana, con un día por fila, porque en la cuadrícula no caben los títulos. El botón «Lista» enseña toda la agenda con su buscador.
+
+La página no usa cookies ni envía nada de quien la visita. Solo anota, en el navegador de esa persona y mientras dura la visita, si ha preferido la lista al calendario; se borra al cerrar la pestaña.
+
 Los datos salen de la hoja de Google «Invigilans — Agenda», que es privada y no se publica tal cual. De ella solo pasan a la web estas trece columnas: `fecha_inicio`, `fecha_fin`, `hora`, `titulo`, `tipo`, `organiza`, `lugar`, `comunidad`, `modalidad`, `enlace`, `fuente`, `recurrente` y `notas`. Cualquier otra columna que tenga la hoja se queda fuera.
 
 | Archivo | Para qué sirve |

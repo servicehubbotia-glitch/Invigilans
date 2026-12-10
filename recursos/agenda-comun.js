@@ -1,7 +1,9 @@
 /* Agenda de Invigilans: piezas comunes a agenda.html y agenda-archivo.html.
-   No usa cookies ni el almacenamiento del navegador, y no envía nada a ningún
-   servidor: solo lee los archivos de datos de la propia web. Los filtros
-   elegidos viajan en la dirección de la página, no se guardan en ningún sitio. */
+   No usa cookies y no envía nada a ningún servidor: solo lee los archivos de
+   datos de la propia web. Los filtros elegidos viajan en la dirección de la
+   página. Lo único que se anota, y solo mientras dura la visita, es si la
+   persona ha preferido la lista al calendario (lo hace agenda.js): esa nota se
+   queda en su navegador y se borra sola al cerrar la pestaña. */
 (() => {
   "use strict";
 
@@ -117,10 +119,16 @@
   const F_MES_CORTO = formato({ month: "short" });
   const F_SEMANA_CORTO = formato({ weekday: "short" });
   const F_SEMANA_LARGO = formato({ weekday: "long" });
+  const F_DIA_COMPLETO = formato({ weekday: "long", day: "numeric", month: "long" });
 
   const mayuscula = (texto) => texto.charAt(0).toLocaleUpperCase(idioma) + texto.slice(1);
   const fechaLarga = (iso) => F_LARGA.format(aFecha(iso));
   const nombreMes = (mes) => mayuscula(F_MES_ANIO.format(aFecha(mes + "-01")));
+  const diaMes = (iso) => F_DIA_MES.format(aFecha(iso));
+  const diaCompleto = (iso) => mayuscula(F_DIA_COMPLETO.format(aFecha(iso)));
+  const mesCorto = (iso) => F_MES_CORTO.format(aFecha(iso)).replace(".", "");
+  /** Lunes de la semana a la que pertenece un día. */
+  const lunesDe = (iso) => sumarDias(iso, -((aFecha(iso).getUTCDay() + 6) % 7));
 
   /** Prepara una entrada de los datos para trabajar con ella. */
   function preparar(cita) {
@@ -209,13 +217,10 @@
 
   /** Crea el <li> de una cita.
       opciones: nivel (2-6, nivel del título), fecha (día que se destaca),
-      papel ("inicio" | "fin"), conCalendario (botón .ics). */
+      papel ("inicio" | "fin"), conCalendario (botón .ics) y plegada
+      (solo el título y las etiquetas; el resto se abre al pulsar). */
   function tarjeta(c, opciones) {
-    const o = Object.assign({ nivel: 3, fecha: c.desde, papel: "", conCalendario: true }, opciones);
-    const li = el("li", "cita");
-    const cuerpo = el("div", "cita-cuerpo");
-
-    cuerpo.append(el("h" + o.nivel, "cita-tit", c.titulo));
+    const o = Object.assign({ nivel: 3, fecha: c.desde, papel: "", conCalendario: true, plegada: false }, opciones);
 
     const cuando = el("p", "cita-fecha");
     if (c.desde) {
@@ -225,14 +230,12 @@
     } else {
       cuando.textContent = textoFecha(c);
     }
-    cuerpo.append(cuando);
 
-    const chips = el("p", "cita-chips");
+    const chips = el(o.plegada ? "span" : "p", "cita-chips");
     const hito = textoHito(c, o.papel);
     if (hito) chips.append(el("span", "chip chip-hito", hito));
     chips.append(el("span", "chip", valor("tipos", c.tipo)));
     if (c.recurrente) chips.append(el("span", "chip chip-anual", t("cita.cadaAnio")));
-    cuerpo.append(chips);
 
     const datos = el("dl", "cita-datos");
     const dato = (etiqueta, contenido) => {
@@ -255,22 +258,40 @@
     } else {
       dato(t("cita.fuente"), c.fuente);
     }
-    cuerpo.append(datos);
 
+    let boton = null;
+    if (o.conCalendario && c.desde) {
+      boton = el("button", "boton-sec boton-chico", t("cita.anadir"));
+      boton.type = "button";
+      boton.setAttribute("aria-label", t("cita.anadirDe", { titulo: c.titulo }));
+      boton.addEventListener("click", () => descargarICS([c], nombreArchivo(c.titulo)));
+    }
+
+    if (o.plegada) {
+      const li = el("li", "cita cita-plegada");
+      const plegable = el("details", "cita-det");
+      const resumen = el("summary");
+      resumen.append(el("span", "cita-tit", c.titulo));
+      if (c.hora) chips.prepend(el("span", "cita-hora", c.hora));
+      resumen.append(chips);
+      const dentro = el("div", "cita-dentro");
+      dentro.append(cuando, datos);
+      if (c.notas) dentro.append(el("p", "cita-nota", c.notas));
+      if (boton) dentro.append(boton);
+      plegable.append(resumen, dentro);
+      li.append(plegable);
+      return li;
+    }
+
+    const li = el("li", "cita");
+    const cuerpo = el("div", "cita-cuerpo");
+    cuerpo.append(el("h" + o.nivel, "cita-tit", c.titulo), cuando, chips, datos);
     if (c.notas) {
       const mas = el("details", "cita-mas");
       mas.append(el("summary", null, t("cita.masInfo")), el("p", null, c.notas));
       cuerpo.append(mas);
     }
-
-    if (o.conCalendario && c.desde) {
-      const boton = el("button", "boton-sec boton-chico", t("cita.anadir"));
-      boton.type = "button";
-      boton.setAttribute("aria-label", t("cita.anadirDe", { titulo: c.titulo }));
-      boton.addEventListener("click", () => descargarICS([c], nombreArchivo(c.titulo)));
-      cuerpo.append(boton);
-    }
-
+    if (boton) cuerpo.append(boton);
     li.append(insignia(o.fecha), cuerpo);
     return li;
   }
@@ -399,7 +420,7 @@
 
   window.InvigilansAgenda = {
     CONFIG, idioma, parametros, t, tn, valor, el, plano, traducirPagina, conIdioma, rellenarSelect,
-    hoy, sumarDias, aFecha, fechaLarga, nombreMes, mayuscula, F_SEMANA_CORTO, F_SEMANA_LARGO,
+    hoy, sumarDias, aFecha, fechaLarga, nombreMes, diaMes, diaCompleto, mesCorto, lunesDe, mayuscula, F_SEMANA_CORTO, F_SEMANA_LARGO,
     hitos, textoHito, pasaFiltros, opcionesComunidad, opcionesTipo, opcionesModalidad,
     tarjeta, descargarICS, descargarCSV, crearICS, crearCSV, cargar, INTERNACIONAL, TIPOS, MODALIDADES
   };
