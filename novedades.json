@@ -1,6 +1,19 @@
 {
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-10",
  "novedades": [
+  {
+   "id": "BOE-A-2026-25969",
+   "fecha": "2026-12-10",
+   "fuente": "BOE",
+   "tipo": "Otra disposición",
+   "organismo": "Ministerio Del Interior",
+   "titulo": "Resolución de 2 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría de Estado de Seguridad y el Ayuntamiento de Bellreguard, para la incorporación del Cuerpo de Policía Local al Sistema de Seguimiento Integral de los casos de Violencia de Género.",
+   "temas": [
+    "Violencia de género"
+   ],
+   "nivel": "convenio",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25969"
+  },
   {
    "id": "BOE-A-2026-25923",
    "fecha": "2026-12-09",
