@@ -1,0 +1,3 @@
+# Los CSV descargados de la hoja privada no se suben al repositorio.
+scripts/entrada/*.csv
+scripts/__pycache__/

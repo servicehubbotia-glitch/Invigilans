@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t="archivo.tituloPagina">Archivo de la agenda · Invigilans</title>
+<meta name="description" content="Archivo histórico de la agenda de Invigilans: fechas y citas sobre los derechos de las mujeres de años anteriores, con buscador y filtros.">
+<link rel="stylesheet" href="/recursos/agenda.css">
+</head>
+<body>
+<a class="salto" href="#principal" data-t="comun.saltar">Saltar al contenido</a>
+<nav class="barra" aria-label="Secciones" data-t-attrs="aria-label=comun.menuAria"><div class="wrap">
+<a class="marca" href="/">Invigil<span>ans</span></a>
+<div class="menu"><a href="/instituciones/" data-t="menu.instituciones">Instituciones</a><a href="/asociaciones/" data-t="menu.asociaciones">Asociaciones</a><a href="/espana/" data-t="menu.espana">España</a><a href="/europa/" data-t="menu.europa">Europa</a><a href="/internacional/" data-t="menu.internacional">Internacional</a><a href="/analisis/" data-t="menu.analisis">Análisis</a><a href="/novedades/" data-t="menu.novedades">Novedades</a><a href="/agenda.html" data-interno aria-current="true" data-t="menu.agenda">Agenda</a></div>
+</div></nav>
+<header class="top"><div class="wrap">
+<nav class="idiomas" id="idiomas" hidden></nav>
+<div class="migas"><a href="/" data-t="comun.inicio">Invigilans</a> › <a href="/agenda.html" data-interno data-t="menu.agenda">Agenda</a></div>
+<h1 id="titulo" data-t="archivo.titulo">Archivo de la agenda</h1>
+<p data-t="archivo.intro"></p>
+<div class="cabecera-acciones"><p><a href="/agenda.html" data-interno data-t="archivo.volver"></a></p></div>
+</div></header>
+<main id="principal"><div class="wrap">
+<noscript><p class="aviso">Para ver el archivo hace falta tener activado JavaScript en el navegador.</p></noscript>
+<p class="vacio" id="cargando" role="status" data-t="comun.cargando"></p>
+<div id="contenido" hidden>
+
+<form id="filtros" role="search">
+<fieldset class="filtros">
+<legend data-t="filtros.titulo"></legend>
+<div class="campo campo-ancho"><label for="f-q" data-t="filtros.buscar"></label><input type="search" id="f-q" autocomplete="off" data-t-attrs="placeholder=filtros.buscarAyuda"></div>
+<div class="campo"><label for="f-anio" data-t="filtros.anio"></label><select id="f-anio"></select></div>
+<div class="campo"><label for="f-comunidad" data-t="filtros.comunidad"></label><select id="f-comunidad"></select></div>
+<div class="campo"><label for="f-tipo" data-t="filtros.tipo"></label><select id="f-tipo"></select></div>
+<div class="campo"><button type="button" class="boton-sec" id="f-quitar" data-t="filtros.quitar"></button></div>
+</fieldset>
+</form>
+
+<p class="cuenta" id="cuenta" role="status"></p>
+<div id="resultados"></div>
+<p class="mas-abajo"><button type="button" class="boton-sec" id="mas" data-t="archivo.mostrarMas" hidden></button></p>
+
+<section class="bloque" id="por-confirmar" aria-labelledby="h-confirmar" hidden>
+<div class="bloque-tit"><h2 id="h-confirmar" data-t="agenda.porConfirmarTitulo"></h2></div>
+<ul class="citas" id="por-confirmar-lista"></ul>
+</section>
+
+<p class="fuente" id="actualizado"></p>
+</div>
+<p class="aviso" data-t="comun.aviso">Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.</p>
+</div></main>
+<footer class="pie"><div class="wrap"><i lang="la">Vigilantibus, non dormientibus, iura subveniunt.</i><span data-t="comun.pieLicencia"> · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos.</span></div></footer>
+<script src="/config.js"></script>
+<script src="/recursos/textos.js"></script>
+<script src="/recursos/agenda-comun.js"></script>
+<script src="/recursos/agenda-archivo.js"></script>
+<script src="/bibliotecaria/bibliotecaria.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Guarda aquí los dos archivos CSV descargados de la hoja «Invigilans — Agenda»
+(uno por pestaña), con el nombre que les pone Google al descargarlos.
+
+Después ejecuta:  python3 scripts/exportar_agenda.py
+
+Estos CSV no se suben al repositorio: la hoja es privada.

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t="agenda.tituloPagina">Agenda · Invigilans</title>
+<meta name="description" content="Agenda de los derechos de las mujeres: fechas internacionales, jornadas, concentraciones, formación, congresos y plazos, cada cita con su fuente.">
+<link rel="stylesheet" href="/recursos/agenda.css">
+</head>
+<body>
+<a class="salto" href="#principal" data-t="comun.saltar">Saltar al contenido</a>
+<nav class="barra" aria-label="Secciones" data-t-attrs="aria-label=comun.menuAria"><div class="wrap">
+<a class="marca" href="/">Invigil<span>ans</span></a>
+<div class="menu"><a href="/instituciones/" data-t="menu.instituciones">Instituciones</a><a href="/asociaciones/" data-t="menu.asociaciones">Asociaciones</a><a href="/espana/" data-t="menu.espana">España</a><a href="/europa/" data-t="menu.europa">Europa</a><a href="/internacional/" data-t="menu.internacional">Internacional</a><a href="/analisis/" data-t="menu.analisis">Análisis</a><a href="/novedades/" data-t="menu.novedades">Novedades</a><a href="/agenda.html" data-interno aria-current="page" data-t="menu.agenda">Agenda</a></div>
+</div></nav>
+<header class="top"><div class="wrap">
+<nav class="idiomas" id="idiomas" hidden></nav>
+<div class="migas"><a href="/" data-t="comun.inicio">Invigilans</a></div>
+<h1 data-t="agenda.titulo">Agenda</h1>
+<p data-t="agenda.intro"></p>
+<div class="cabecera-acciones">
+<div id="proponer-caja" hidden><a class="boton" id="proponer" href="#" data-t="agenda.proponer"></a></div>
+<p><a href="/agenda-archivo.html" data-interno data-t="agenda.verArchivo"></a></p>
+</div>
+<p class="nota" id="proponer-nota" data-t="agenda.proponerNota" hidden></p>
+</div></header>
+<main id="principal"><div class="wrap">
+<noscript><p class="aviso">Para ver la agenda hace falta tener activado JavaScript en el navegador.</p></noscript>
+<p class="vacio" id="cargando" role="status" data-t="comun.cargando"></p>
+<div id="contenido" hidden>
+
+<section class="bloque" aria-labelledby="h-proximas">
+<div class="bloque-tit"><h2 id="h-proximas" data-t="agenda.proximasTitulo"></h2></div>
+<p id="proximas-intro"></p>
+<ul class="citas" id="proximas-lista"></ul>
+<p class="mas-abajo"><button type="button" class="boton-sec" id="proximas-mas" aria-controls="proximas-lista" hidden></button></p>
+</section>
+
+<section class="bloque" aria-labelledby="h-toda">
+<div class="bloque-tit"><h2 id="h-toda" data-t="agenda.todaTitulo"></h2></div>
+
+<form id="filtros">
+<fieldset class="filtros">
+<legend data-t="filtros.titulo"></legend>
+<div class="campo campo-mes"><label for="f-mes" data-t="filtros.mes"></label><select id="f-mes"></select></div>
+<div class="campo"><label for="f-comunidad" data-t="filtros.comunidad"></label><select id="f-comunidad"></select></div>
+<div class="campo"><label for="f-tipo" data-t="filtros.tipo"></label><select id="f-tipo"></select></div>
+<div class="campo"><label for="f-modalidad" data-t="filtros.modalidad"></label><select id="f-modalidad"></select></div>
+<div class="campo"><button type="button" class="boton-sec" id="f-quitar" data-t="filtros.quitar"></button></div>
+<div class="campo-ancho" id="f-pasadas-caja"><label class="casilla"><input type="checkbox" id="f-pasadas"> <span data-t="filtros.pasadas"></span></label></div>
+</fieldset>
+</form>
+
+<div class="herramientas">
+<div class="grupo vistas" role="group" aria-label="Vista" data-t-attrs="aria-label=vista.grupo">
+<button type="button" class="boton-sec" id="ver-lista" aria-pressed="true" data-t="vista.lista"></button>
+<button type="button" class="boton-sec" id="ver-calendario" aria-pressed="false" data-t="vista.calendario"></button>
+</div>
+<div class="grupo">
+<span class="rotulo" id="rotulo-descargas" data-t="descargas.etiqueta"></span>
+<button type="button" class="boton-sec" id="bajar-ics" aria-describedby="rotulo-descargas" data-t="descargas.ics"></button>
+<button type="button" class="boton-sec" id="bajar-csv" aria-describedby="rotulo-descargas" data-t="descargas.csv"></button>
+</div>
+</div>
+
+<p class="cuenta" id="cuenta" role="status"></p>
+
+<div id="vista-lista"></div>
+
+<div id="vista-calendario" hidden>
+<div class="cal-nav">
+<button type="button" class="boton-sec" id="mes-ant" aria-label="Mes anterior" data-t-attrs="aria-label=calendario.anterior"><span aria-hidden="true">←</span> <span class="texto-largo" data-t="calendario.anterior"></span></button>
+<h3 id="cal-titulo" aria-live="polite"></h3>
+<button type="button" class="boton-sec" id="mes-sig" aria-label="Mes siguiente" data-t-attrs="aria-label=calendario.siguiente"><span class="texto-largo" data-t="calendario.siguiente"></span> <span aria-hidden="true">→</span></button>
+</div>
+<table class="cal" id="cal-tabla" aria-labelledby="cal-titulo"></table>
+<p class="fuente" id="cal-ayuda" data-t="calendario.ayuda"></p>
+<section class="cal-panel" aria-labelledby="cal-panel-tit">
+<div class="cal-panel-cab">
+<h3 id="cal-panel-tit" tabindex="-1"></h3>
+<button type="button" class="boton-sec boton-chico" id="cal-ver-mes" data-t="calendario.verMes" hidden></button>
+</div>
+<ul class="citas" id="cal-panel-lista"></ul>
+<p class="vacio" id="cal-panel-vacio" data-t="resultados.vacia" hidden></p>
+</section>
+</div>
+</section>
+
+<section class="bloque" id="por-confirmar" aria-labelledby="h-confirmar" hidden>
+<div class="bloque-tit"><h2 id="h-confirmar" data-t="agenda.porConfirmarTitulo"></h2></div>
+<p data-t="agenda.porConfirmarIntro"></p>
+<ul class="citas" id="por-confirmar-lista"></ul>
+<p class="vacio" id="por-confirmar-vacio" data-t="agenda.porConfirmarVacia" hidden></p>
+</section>
+
+<p class="fuente" id="actualizado"></p>
+</div>
+<p class="aviso" data-t="comun.aviso">Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.</p>
+</div></main>
+<footer class="pie"><div class="wrap"><i lang="la">Vigilantibus, non dormientibus, iura subveniunt.</i><span data-t="comun.pieLicencia"> · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos.</span></div></footer>
+<script src="/config.js"></script>
+<script src="/recursos/textos.js"></script>
+<script src="/recursos/agenda-comun.js"></script>
+<script src="/recursos/agenda.js"></script>
+<script src="/bibliotecaria/bibliotecaria.js" defer></script>
+</body>
+</html>

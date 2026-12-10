@@ -1,0 +1,63 @@
+name: Agenda
+
+# OPCIONAL Y APAGADO. No hace nada hasta que se active (ver README, «Flujo automático»).
+#
+# Cuando está activo, cada noche lee la hoja privada «Invigilans — Agenda» con una
+# cuenta de servicio de solo lectura y actualiza datos/agenda.json y
+# datos/agenda_historico.json. Si no hay cambios, no toca nada.
+#
+# Para activarlo hacen falta tres cosas en Settings → Secrets and variables → Actions:
+#   - secreto  GOOGLE_CUENTA_SERVICIO  (contenido del archivo .json de la cuenta de servicio)
+#   - secreto  AGENDA_HOJA_ID          (identificador de la hoja)
+#   - variable AGENDA_AUTOMATICA       con el valor  si
+# Para apagarlo, basta borrar la variable o ponerle otro valor.
+on:
+  schedule:
+    - cron: "23 2 * * *"   # 02:23 UTC, de madrugada en España
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda
+  cancel-in-progress: false
+
+jobs:
+  agenda:
+    if: vars.AGENDA_AUTOMATICA == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar la lectura de la hoja
+        run: pip install --quiet google-auth==2.38.0 requests==2.32.3
+      - name: Leer la hoja privada (solo lectura)
+        env:
+          GOOGLE_CUENTA_SERVICIO: ${{ secrets.GOOGLE_CUENTA_SERVICIO }}
+          AGENDA_HOJA_ID: ${{ secrets.AGENDA_HOJA_ID }}
+        run: python3 scripts/leer_hoja.py
+      - name: Generar los datos de la web
+        id: exportar
+        continue-on-error: true
+        run: python3 scripts/exportar_agenda.py --estricto --agenda scripts/entrada/agenda.csv --historico scripts/entrada/historico.csv
+      - name: Guardar los cambios
+        run: |
+          if git diff --quiet -- datos/agenda.json datos/agenda_historico.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "Agenda de Invigilans"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/agenda.json datos/agenda_historico.json
+          git commit -m "Agenda actualizada $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
+      - name: Avisar si alguna fila no se ha publicado
+        if: steps.exportar.outcome == 'failure'
+        run: |
+          echo "Alguna fila de la hoja no se ha publicado. Los motivos están en el paso «Generar los datos de la web»."
+          exit 1
