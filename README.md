@@ -23,9 +23,9 @@ Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una
 
 La agenda se ve en `agenda.html` y el archivo de años anteriores en `agenda-archivo.html`. La portada enseña las cinco próximas citas.
 
-Al abrir `agenda.html` se ve el calendario, en el mes actual o, si no tiene citas, en el primero que las tenga. En pantallas anchas es una cuadrícula del mes con los títulos enteros; en el móvil y en pantallas estrechas (menos de 1100 píxeles de ancho) es una semana, con un día por fila, porque en la cuadrícula no caben los títulos. El botón «Lista» enseña toda la agenda con su buscador.
+Al abrir `agenda.html` se ve el calendario, en el mes actual o, si no tiene citas, en el primero que las tenga. En pantallas anchas es una cuadrícula del mes con los títulos enteros; en el móvil y en pantallas estrechas (menos de 1000 píxeles de ancho) es una semana, con un día por fila, porque en la cuadrícula no caben los títulos. El botón «Lista» enseña toda la agenda con su buscador.
 
-En la agenda y en el archivo, el botón flotante de la Bibliotecaria no tapa nada: en pantallas anchas el contenido le deja un carril libre a la derecha, y en el móvil se queda en el icono, dentro de una franja al pie. Esos ajustes están al final de `recursos/agenda.css` y solo afectan a estas dos páginas.
+En la agenda y en el archivo, el botón flotante de la Bibliotecaria es solo un icono redondo, con el texto «¿Te ayudo a buscar?» como etiqueta al pasar el ratón, y no tapa nada: en pantallas anchas flota en el margen derecho de la página, y en el móvil va dentro de una franja fija al pie. Esos ajustes están al final de `recursos/agenda.css` y solo afectan a estas dos páginas.
 
 La página no usa cookies ni envía nada de quien la visita. Solo anota, en el navegador de esa persona y mientras dura la visita, si ha preferido la lista al calendario; se borra al cerrar la pestaña.
 
@@ -71,7 +71,7 @@ Si solo descargas una de las dos pestañas, la otra se queda como estaba. Si cam
 
 Para encenderlo:
 
-1. Entra en [console.cloud.google.com](https://console.cloud.google.com) con la cuenta de Google dueña de la hoja y elige un proyecto (sirve el mismo de la Bibliotecaria).
+1. Entra en [console.cloud.google.com](https://console.cloud.google.com) con la cuenta de Google dueña de la hoja y elige el proyecto `invigilans`.
 2. En «APIs y servicios» → «Biblioteca», busca «Google Sheets API» y pulsa «Habilitar».
 3. En «IAM y administración» → «Cuentas de servicio», pulsa «Crear cuenta de servicio». Nombre: `lector-agenda`. No le des ningún permiso ni rol: pulsa «Listo».
 4. Abre la cuenta recién creada, pestaña «Claves» → «Agregar clave» → «Crear clave nueva» → JSON. Se descarga un archivo.

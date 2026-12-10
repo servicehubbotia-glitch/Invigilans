@@ -11,7 +11,7 @@
   const PROXIMAS_VISIBLES = 5;
   const CITAS_POR_CASILLA = 3;
   // En pantallas estrechas los títulos no caben en la cuadrícula del mes: se muestra la semana.
-  const estrecho = window.matchMedia("(max-width: 1100px)");
+  const estrecho = window.matchMedia("(max-width: 1000px)");
   // En el móvil los filtros y las descargas se pliegan para que el calendario quede arriba.
   const movil = window.matchMedia("(max-width: 700px)");
   const estado = { vista: "calendario", mes: "", semana: "", comunidad: "", tipo: "", modalidad: "", q: "", pasadas: false, dia: "" };

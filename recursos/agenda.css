@@ -151,22 +151,26 @@ main{padding:8px 0 48px}
 .cita-nota{margin:8px 0 0;color:var(--soft);font-size:16px}
 
 /* ---------- Botón flotante «¿Te ayudo a buscar?» en la agenda y el archivo ----------
-   Para que nunca tape nada: en pantallas anchas el contenido le deja un carril
-   libre a la derecha; en el móvil se reduce al icono y vive en una franja al pie.
-   En los dos casos la página termina con un margen igual a su altura. */
+   Solo el icono, redondo y sin texto. El texto sale como etiqueta al pasar el
+   ratón o al llegar con el teclado. Para que no tape nada: en pantallas anchas
+   flota en el margen derecho de la página, y en el móvil vive en una franja
+   fija al pie. La página termina con un margen igual a su altura. */
+body .ib-boton{right:8px;bottom:8px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--vio);border-radius:50%;box-shadow:0 3px 10px rgba(40,20,60,.25)}
+body .ib-boton:hover{background:var(--suave)}
+body .ib-boton img,body .ib-boton.abierto img{width:36px;height:36px;object-fit:contain;filter:none}
+body .ib-boton:hover img{transform:none}
+body .ib-boton .ib-bocadillo{display:none;right:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:14px;border-radius:12px}
+body .ib-boton:hover .ib-bocadillo,body .ib-boton:focus-visible .ib-bocadillo{display:block}
+body .ib-boton.abierto .ib-bocadillo{display:none}
 @media(min-width:761px){
-  main > .wrap,.pie > .wrap{padding-right:max(max(2.5vw,16px),calc(214px - max(0px,(100vw - 1720px) / 2)))}
-  body{padding-bottom:236px}
-  /* El texto pasa de estar a la izquierda del dibujo a estar encima, dentro del mismo carril. */
-  body .ib-boton .ib-bocadillo{right:0;top:auto;bottom:100%;margin-bottom:2px;font-size:14px;border-radius:16px 16px 4px 16px}
-  body .ib-boton.abierto .ib-bocadillo{display:none}
+  main > .wrap,.pie > .wrap{padding-right:max(max(2.5vw,16px),calc(64px - max(0px,(100vw - 1720px) / 2)))}
+  body{padding-bottom:64px}
 }
 @media(max-width:760px){
   body{padding-bottom:58px}
   body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--bg);border-top:1px solid var(--line);z-index:9998}
-  body .ib-boton{right:12px;bottom:5px}
-  body .ib-boton img{width:48px}
-  body .ib-boton .ib-bocadillo{display:none}
+  body .ib-boton{right:10px;bottom:5px}
+  body .ib-boton:hover .ib-bocadillo,body .ib-boton:focus-visible .ib-bocadillo{display:none}
 }
 
 @media(max-width:700px){
