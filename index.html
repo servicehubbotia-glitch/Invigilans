@@ -106,7 +106,7 @@ main{padding:8px 0 48px}
 <p class="fuente" id="fuente"></p>
 </section>
 <section aria-labelledby="h-age">
-<div class="bloque-tit"><h2 id="h-age">Agenda</h2></div>
+<div class="bloque-tit"><h2 id="h-age">Agenda</h2><a href="agenda.html">Toda la agenda →</a></div>
 <ul class="nov" id="age"><li class="vacio">Cargando…</li></ul>
 </section>
 </div>
@@ -139,14 +139,19 @@ fetch('novedades.json').then(r=>r.json()).then(j=>{
     ul.append(li)});
   document.getElementById('fuente').textContent='Revisado automáticamente cada mañana en el BOE (incluidas las sentencias del Tribunal Constitucional). Última revisión: '+j.actualizado+'.';
 }).catch(()=>{document.getElementById('nov').replaceChildren(el('li','vacio','No se han podido cargar las novedades.'))});
-fetch('agenda.json').then(r=>r.json()).then(j=>{
+fetch('datos/agenda.json').then(r=>r.json()).then(j=>{
   const ul=document.getElementById('age');ul.replaceChildren();
-  const hoy=new Date().toISOString().slice(0,10);
-  const v=j.actividades.filter(a=>a.fecha>=hoy).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  const f=new Date(),hoy=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');
+  // Próximas citas: lo que empieza a partir de hoy y lo que ya está abierto y todavía no ha terminado.
+  const v=[];
+  (j.citas||[]).forEach(a=>{const i=a.fecha_inicio,c=a.fecha_fin;
+    if(i&&i>=hoy)v.push({fecha:i,a,pre:''});
+    else if(c&&c>=hoy)v.push({fecha:c,a,pre:a.tipo==='Plazo'?'Fin del plazo':'Termina'})});
+  v.sort((x,y)=>x.fecha<y.fecha?-1:x.fecha>y.fecha?1:0);
   if(!v.length)ul.append(el('li','vacio','No hay actividades anunciadas por ahora.'));
-  v.forEach(a=>ul.append(fila(a.fecha,a.titulo,a.enlace||'#',a.lugar||'',[])));
+  v.slice(0,5).forEach(x=>ul.append(fila(x.fecha,x.a.titulo,x.a.enlace||'agenda.html',[x.pre,x.a.lugar||x.a.organiza].filter(Boolean).join(' · '),[])));
   const mas=el('p','fuente','Agenda abierta a las asociaciones: jornadas, congresos y plazos de alegaciones.');ul.after(mas);
-});
+}).catch(()=>{document.getElementById('age').replaceChildren(el('li','vacio','No se ha podido cargar la agenda.'))});
 let cat=null;
 document.getElementById('fb').addEventListener('submit',async ev=>{
   ev.preventDefault();
