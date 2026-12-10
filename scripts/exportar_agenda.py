@@ -66,7 +66,7 @@ SALIDA_AGENDA = RAIZ / "datos" / "agenda.json"
 SALIDA_HISTORICO = RAIZ / "datos" / "agenda_historico.json"
 
 # Palabras que identifican cada CSV por su nombre de archivo.
-PISTAS_HISTORICO = ("efemerides", "historico", "archivo")
+PISTAS_HISTORICO = ("efem", "historico", "archivo")
 PISTAS_AGENDA = ("agenda",)
 
 
@@ -267,7 +267,8 @@ def buscar_csv() -> tuple[Path | None, Path | None]:
     for ruta in candidatos:
         nombre = plano(ruta.stem)
         # Google nombra el archivo «Hoja - Pestaña.csv»: lo que cuenta es la pestaña.
-        pestana = nombre.split(" - ")[-1] if " - " in nombre else nombre
+        # Algunos programas cambian los espacios y las tildes del nombre al guardarlo.
+        pestana = nombre.replace("_-_", " - ").split(" - ")[-1]
         if any(p in pestana for p in PISTAS_HISTORICO):
             historico = historico or ruta
         elif any(p in pestana for p in PISTAS_AGENDA):
