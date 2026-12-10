@@ -11,7 +11,7 @@
   const PROXIMAS_VISIBLES = 5;
   const CITAS_POR_CASILLA = 3;
   // En pantallas estrechas los títulos no caben en la cuadrícula del mes: se muestra la semana.
-  const estrecho = window.matchMedia("(max-width: 1000px)");
+  const estrecho = window.matchMedia("(max-width: 1100px)");
   // En el móvil los filtros y las descargas se pliegan para que el calendario quede arriba.
   const movil = window.matchMedia("(max-width: 700px)");
   const estado = { vista: "calendario", mes: "", semana: "", comunidad: "", tipo: "", modalidad: "", q: "", pasadas: false, dia: "" };
@@ -312,10 +312,10 @@
     $("mes-ant").disabled = lunes <= primeraSemana();
     $("mes-sig").disabled = lunes >= ultimaSemana();
 
-    $("cal-semana").replaceChildren(...dias.map((fecha) => {
-      const delDia = porDia.get(fecha) || [];
+    // Solo se enseñan los días que tienen citas.
+    $("cal-semana").replaceChildren(...dias.filter((fecha) => porDia.has(fecha)).map((fecha) => {
       const esHoy = fecha === hoy;
-      const li = el("li", "sem-dia" + (esHoy ? " hoy" : "") + (delDia.length ? " con-citas" : ""));
+      const li = el("li", "sem-dia" + (esHoy ? " hoy" : ""));
 
       const cabecera = el("h4", "sem-fecha");
       const f = A.aFecha(fecha);
@@ -328,20 +328,17 @@
       );
       if (esHoy) visible.append(el("span", "sem-hoy", t("calendario.hoy")));
       cabecera.append(visible, el("span", "oculto", A.diaCompleto(fecha) + (esHoy ? " (" + t("calendario.hoy") + ")" : "")));
-      li.append(cabecera);
 
-      if (delDia.length) {
-        const ul = el("ul", "sem-citas");
-        delDia.forEach((e) => ul.append(A.tarjeta(e.c, { plegada: true, papel: e.papel })));
-        li.append(ul);
-      } else {
-        li.append(el("p", "sem-nada", t("calendario.sinCitasDia")));
-      }
+      const ul = el("ul", "sem-citas");
+      porDia.get(fecha).forEach((e) => ul.append(A.tarjeta(e.c, { plegada: true, papel: e.papel })));
+      li.append(cabecera, ul);
       return li;
     }));
 
-    const siguiente = porDia.size ? "" : siguienteSemanaConCitas(lunes);
-    $("sem-vacia").hidden = porDia.size > 0;
+    const vacia = porDia.size === 0;
+    const siguiente = vacia ? siguienteSemanaConCitas(lunes) : "";
+    $("cal-semana").hidden = vacia;
+    $("sem-vacia").hidden = !vacia;
     $("sem-saltar").hidden = !siguiente;
     $("sem-saltar").dataset.semana = siguiente;
   }

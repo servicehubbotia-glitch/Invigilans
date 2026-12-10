@@ -23,7 +23,9 @@ Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una
 
 La agenda se ve en `agenda.html` y el archivo de años anteriores en `agenda-archivo.html`. La portada enseña las cinco próximas citas.
 
-Al abrir `agenda.html` se ve el calendario, en el mes actual o, si no tiene citas, en el primero que las tenga. En pantallas anchas es una cuadrícula del mes con los títulos enteros; en el móvil y en pantallas estrechas (menos de 1000 píxeles de ancho) es una semana, con un día por fila, porque en la cuadrícula no caben los títulos. El botón «Lista» enseña toda la agenda con su buscador.
+Al abrir `agenda.html` se ve el calendario, en el mes actual o, si no tiene citas, en el primero que las tenga. En pantallas anchas es una cuadrícula del mes con los títulos enteros; en el móvil y en pantallas estrechas (menos de 1100 píxeles de ancho) es una semana, con un día por fila, porque en la cuadrícula no caben los títulos. El botón «Lista» enseña toda la agenda con su buscador.
+
+En la agenda y en el archivo, el botón flotante de la Bibliotecaria no tapa nada: en pantallas anchas el contenido le deja un carril libre a la derecha, y en el móvil se queda en el icono, dentro de una franja al pie. Esos ajustes están al final de `recursos/agenda.css` y solo afectan a estas dos páginas.
 
 La página no usa cookies ni envía nada de quien la visita. Solo anota, en el navegador de esa persona y mientras dura la visita, si ha preferido la lista al calendario; se borra al cerrar la pestaña.
 

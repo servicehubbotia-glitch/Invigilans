@@ -75,6 +75,7 @@ main{padding:8px 0 48px}
 .herramientas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin:12px 0 4px}
 .grupo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .grupo .rotulo{font-size:15px;color:var(--soft);margin-right:4px}
+.herramientas .cuenta{margin:0 auto 0 0}
 .vistas .boton-sec:first-of-type{border-radius:12px 0 0 12px}
 .vistas .boton-sec:last-of-type{border-radius:0 12px 12px 0;margin-left:-10px}
 
@@ -127,20 +128,17 @@ main{padding:8px 0 48px}
 .cal-panel-cab h3:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 
 /* Calendario por semanas (móvil): un día por fila, con los títulos enteros */
-.sem-aviso{margin:0 0 12px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.sem-aviso{margin:0;padding:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .sem-aviso .boton-chico{margin-top:0}
 .semana{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
-.sem-dia{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:12px 12px 12px 10px;border-bottom:1px solid var(--line);border-left:5px solid transparent}
+.sem-dia{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:12px 12px 12px 10px;border-bottom:1px solid var(--line);border-left:5px solid var(--vio);background:var(--suave)}
 .sem-dia:last-child{border-bottom:0}
-.sem-dia.con-citas{background:var(--suave);border-left-color:var(--vio)}
 .sem-dia.hoy{box-shadow:inset 0 0 0 3px var(--vio)}
 .sem-fecha{font:inherit;margin:0;text-align:center;line-height:1.15}
 .sem-fecha span span{display:block}
 .sem-sem,.sem-mes{font-size:13px;text-transform:uppercase;color:var(--soft)}
-.sem-num{font-size:24px;font-weight:700;color:var(--ink)}
-.sem-dia.con-citas .sem-num{color:var(--vio)}
+.sem-num{font-size:24px;font-weight:700;color:var(--vio)}
 .sem-hoy{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--vio)}
-.sem-nada{margin:0;align-self:center;color:var(--soft);font-size:15px}
 .sem-citas{list-style:none;margin:0;padding:0;align-self:center}
 .cita-plegada{display:block;padding:0;border:0}
 .cita-plegada + .cita-plegada{margin-top:10px;padding-top:10px;border-top:1px solid #cdbfe0}
@@ -152,6 +150,25 @@ main{padding:8px 0 48px}
 .cita-dentro .cita-fecha{margin:0}
 .cita-nota{margin:8px 0 0;color:var(--soft);font-size:16px}
 
+/* ---------- Botón flotante «¿Te ayudo a buscar?» en la agenda y el archivo ----------
+   Para que nunca tape nada: en pantallas anchas el contenido le deja un carril
+   libre a la derecha; en el móvil se reduce al icono y vive en una franja al pie.
+   En los dos casos la página termina con un margen igual a su altura. */
+@media(min-width:761px){
+  main > .wrap,.pie > .wrap{padding-right:max(max(2.5vw,16px),calc(214px - max(0px,(100vw - 1720px) / 2)))}
+  body{padding-bottom:236px}
+  /* El texto pasa de estar a la izquierda del dibujo a estar encima, dentro del mismo carril. */
+  body .ib-boton .ib-bocadillo{right:0;top:auto;bottom:100%;margin-bottom:2px;font-size:14px;border-radius:16px 16px 4px 16px}
+  body .ib-boton.abierto .ib-bocadillo{display:none}
+}
+@media(max-width:760px){
+  body{padding-bottom:58px}
+  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--bg);border-top:1px solid var(--line);z-index:9998}
+  body .ib-boton{right:12px;bottom:5px}
+  body .ib-boton img{width:48px}
+  body .ib-boton .ib-bocadillo{display:none}
+}
+
 @media(max-width:700px){
   body{font-size:17px}
   .cita{grid-template-columns:56px 1fr;gap:12px}
@@ -161,12 +178,10 @@ main{padding:8px 0 48px}
   .cal-nav .texto-largo{display:none}
   .cal-nav h3{font-size:19px}
   .campo-mes{grid-column:1/-1}
-  .herramientas{align-items:flex-start;flex-direction:column}
   .filtros-plegable > summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;font-weight:700;color:var(--vio);background:var(--paper);border:2px solid var(--vio);border-radius:12px;cursor:pointer;list-style:none}
   .filtros-plegable > summary::-webkit-details-marker{display:none}
   .filtros-plegable > summary::before{content:"▸";font-size:18px}
   .filtros-plegable[open] > summary::before{content:"▾"}
   .filtros-plegable[open] > summary{margin-bottom:10px}
   #descargas-movil{margin:12px 0 4px}
-  .cuenta{margin:8px 0 6px}
 }
