@@ -1,3 +1,13 @@
+// El menú de las fichas antiguas está integrado en cada documento.
+(() => {
+  const menu = document.querySelector("nav.barra .menu");
+  if (!menu || menu.querySelector('a[href="/capas/"]')) return;
+  const enlace = document.createElement("a");
+  enlace.href = "/capas/";
+  enlace.textContent = "Las capas";
+  menu.insertBefore(enlace, menu.querySelector('a[href="/analisis/"]'));
+})();
+
 /* Bibliotecaria de Invigilans.
    Busca en los catálogos de la propia web y presenta las fichas encontradas.
    Si el servidor con IA está configurado, le pide que redacte una respuesta breve
