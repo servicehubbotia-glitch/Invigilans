@@ -1,6 +1,19 @@
 {
- "actualizado": "2026-12-13",
+ "actualizado": "2026-12-14",
  "novedades": [
+  {
+   "id": "BOE-A-2026-26176",
+   "fecha": "2026-12-14",
+   "fuente": "BOE",
+   "tipo": "Disposición general",
+   "organismo": "Ministerio Para La Transformación Digital Y De La Función Pública",
+   "titulo": "Resolución de 27 de noviembre de 2026, de la Mutualidad General de Funcionarias y Funcionarios Civiles del Estado, O.A., por la que se habilita la expedición y tramitación por medios electrónicos de los partes médicos para las situaciones de incapacidad temporal, riesgo durante el embarazo y riesgo durante la lactancia natural mediante el sistema repositorio electrónico de partes médicos de MUFACE (eParteIT).",
+   "temas": [
+    "Maternidad y conciliación"
+   ],
+   "nivel": "otro",
+   "enlace": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26176"
+  },
   {
    "id": "BOE-A-2026-26089",
    "fecha": "2026-12-11",
