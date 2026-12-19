@@ -24,7 +24,9 @@ window.INVIGILANS_TEXTOS = {
       errorDatos: "No se han podido cargar los datos de la agenda. Vuelve a intentarlo dentro de un rato.",
       actualizado: "Datos actualizados el {fecha}.",
       aviso: "Invigilans orienta y cita las fuentes, pero no sustituye el asesoramiento de una abogada. El texto que vale es el de la fuente oficial.",
-      pieLicencia: " · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos."
+      pieLicencia: " · Contenido propio con licencia CC BY-NC-SA 4.0 · Los textos oficiales pertenecen a sus organismos.",
+      avisoLegal: "Aviso legal",
+      privacidad: "Política de privacidad"
     },
 
     menu: {
